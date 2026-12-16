@@ -1,0 +1,16 @@
+# Starter vocabulary only. No document-derived relations or source history.
+kinds:
+  part_of: {label: "part of", inverse: "includes", from: [any], to: [any], definition: "Source is a component or sub-unit of the target.", added: "starter"}
+  depends_on: {label: "depends on", inverse: "required by", from: [any], to: [any], definition: "Source needs the target to function.", added: "starter"}
+  interfaces_with: {label: "interfaces with", inverse: "interfaces with", from: [any], to: [any], definition: "Source and target exchange signals or data.", added: "starter"}
+  implements: {label: "implements", inverse: "implemented by", from: [any], to: [any], definition: "Source realizes the target requirement or concept.", added: "starter"}
+  constrains: {label: "constrains", inverse: "constrained by", from: [any], to: [any], definition: "Source limits the target.", added: "starter"}
+  defines: {label: "defines", inverse: "defined by", from: [any], to: [any], definition: "Source defines the target.", added: "starter"}
+  uses: {label: "uses", inverse: "used by", from: [any], to: [any], definition: "Source makes use of the target.", added: "starter"}
+  supersedes: {label: "supersedes", inverse: "superseded by", from: [any], to: [any], definition: "Source replaces the target.", added: "starter"}
+  contradicts: {label: "contradicts", inverse: "contradicted by", from: [any], to: [any], definition: "Source makes a claim conflicting with the target.", added: "starter"}
+  related_to: {label: "related to", inverse: "related to", from: [any], to: [any], definition: "General relationship; explain why no specific kind fits.", added: "starter"}
+  works_at: {label: "works at", inverse: "employs", from: [Person], to: [Organization], definition: "Person works at the organization.", added: "starter"}
+  works_in: {label: "works in", inverse: "has member", from: [Person], to: [Organization], definition: "Person belongs to the unit or team.", added: "starter"}
+  supervises: {label: "supervises", inverse: "supervised by", from: [Person], to: [Person], definition: "Source person supervises the target person.", added: "starter"}
+  works_on: {label: "works on", inverse: "worked on by", from: [Person], to: [Project, Component, Concept], definition: "Person contributes to the target.", added: "starter"}

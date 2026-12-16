@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "source-manifest.schema.json",
+  "title": "One line of registry/sources.jsonl",
+  "type": "object",
+  "required": ["id", "original_name", "archived_path", "sha256", "size_bytes", "format", "registered_at", "status", "extraction"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^src-\\d{4,}$"},
+    "original_name": {"type": "string"},
+    "archived_path": {"type": "string"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "size_bytes": {"type": "integer"},
+    "format": {"type": "string"},
+    "registered_at": {"type": "string"},
+    "status": {"type": "string", "enum": ["registered", "extracted", "partial", "blocked", "superseded", "deleted"]},
+    "classification": {"type": ["string", "null"]},
+    "supersedes": {"type": ["string", "null"]},
+    "superseded_by": {"type": ["string", "null"]},
+    "extraction": {
+      "type": "object",
+      "required": ["coverage", "gaps", "evidence_files"],
+      "properties": {
+        "coverage": {"type": "string", "enum": ["complete", "partial", "none"]},
+        "gaps": {"type": "array", "items": {"type": "string"}},
+        "needs": {"type": ["string", "null"]},
+        "evidence_files": {"type": "array", "items": {"type": "string"}},
+        "locator_scheme": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090c14"><title>Team Hub | Constellation</title>
+  <meta name="author" content="Piyush Pant"><link rel="author" href="https://piyushwithpant.github.io/">
+  <script src="./theme.js"></script>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./teamhub.css">
+  <script src="./markdown.js" defer></script><script src="./job-status.js" defer></script><script src="./teamhub.js" defer></script>
+</head>
+<body>
+  <div class="space-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><svg viewBox="0 0 210 68" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="33" cy="34" r="30"/><circle cx="81" cy="34" r="30"/><circle cx="129" cy="34" r="30"/><circle cx="177" cy="34" r="30"/></g></svg><span>Constellation <small>TEAM HUB</small></span></a>
+    <div class="top-actions"><button class="quiet" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true">Appearance</button><span class="subtle personal-link" title="Double-click Constellation.cmd on your computer to open your personal workspace at its current address.">Personal workspace: open Constellation.cmd</span><span id="account-name"></span><button id="logout" class="quiet" hidden>Sign out</button></div>
+  </header>
+  <p id="error" class="toast" role="alert" hidden></p>
+  <button id="retry-start" class="secondary" hidden>Retry loading Team workspace</button>
+  <main>
+    <section id="auth" class="auth-layout" hidden>
+      <div class="auth-story"><p class="eyebrow">CONSTELLATION / TEAM HUB</p><h1>Your knowledge.<br><em>One universe.</em></h1><p>Bring your documents, people and projects together. Discover their connections, ask questions and follow answers back to their sources.</p>
+        <div class="constellation" aria-hidden="true"><span class="planet p1">People</span><span class="planet p2">Projects</span><span class="planet p3">Knowledge</span><i></i><i></i><i></i></div>
+        <p class="fine">Separate from your personal wiki. Hosted by your team.</p>
+      </div>
+      <form id="auth-form" class="glass auth-card">
+        <p class="eyebrow">WELCOME TO TEAM HUB</p><h2 id="auth-title">Make yourself at home.</h2><p id="auth-description" class="muted">Sign in to your account on this Team Hub host.</p>
+        <label id="name-field" hidden>Your name<input id="display-name" maxlength="80" autocomplete="name"></label>
+        <label>Username<input id="username" required minlength="3" maxlength="40" autocomplete="username"></label>
+        <label>Password<input id="password" type="password" required maxlength="256" autocomplete="current-password"></label>
+        <p id="password-help" class="fine" hidden>At least 12 characters. Use a new password, not your GitHub or work password. This is a local Team Hub account, not enterprise SSO.</p>
+        <button id="auth-submit" class="primary" type="submit">Sign in <span>&rarr;</span></button>
+        <button id="auth-switch" class="quiet" type="button">New here? Create an account</button>
+        <p class="fine">An invitation gives you access to a team, not to anyone's personal wiki.</p>
+      </form>
+    </section>
+    <section id="lobby" class="lobby" hidden>
+      <div class="lobby-heading"><div><p class="eyebrow">TEAM HUB</p><h1>A space to<br><em>build together.</em></h1><p class="muted">Choose your team. Your personal knowledge stays separate.</p></div><div class="lobby-actions"><button id="open-join" class="secondary">Join with a code</button><button id="open-create" class="primary">+ Create a team</button></div></div>
+      <p id="hosting-note" class="notice"></p>
+      <div id="team-list" class="team-grid"></div>
+    </section>
+    <section id="team-workspace" class="team-workspace" hidden>
+      <header class="team-directory-header">
+        <div class="team-directory-top">
+        <button id="all-teams" class="back-button">&larr; All teams</button>
+        <button id="open-knowledge" class="secondary">Open knowledge workspace &nearr;</button>
+        </div>
+        <div class="team-identity"><div class="team-monogram" id="team-monogram"></div><h2 id="team-name"></h2><span id="my-access" class="tag"></span></div>
+        <div class="team-owner-line"><span class="owner-dot" aria-hidden="true"></span><span id="team-owner"></span><span class="fine">Team owner</span></div>
+        <nav id="team-nav" aria-label="Team details sections">
+          <button data-tab="overview">Overview</button>
+          <button data-tab="people">People <span id="nav-people-count"></span></button>
+          <button data-tab="projects">Projects <span id="nav-project-count"></span></button>
+          <button data-tab="tasks">Tasks <span id="nav-task-count"></span></button>
+          <button data-tab="manage">Permissions &amp; access</button>
+        </nav>
+      </header>
+      <div class="stage">
+        <header class="stage-header"><div><p class="eyebrow" id="stage-eyebrow">TEAM WORKSPACE</p><h1 id="stage-title" tabindex="-1">Overview</h1></div><span id="connection" class="tag">Copilot disconnected</span></header>
+        <section id="tab-overview" class="tab">
+          <div class="welcome-card glass"><div><p class="eyebrow">PEOPLE / DELIVERY / OWNERSHIP</p><h2>One team.<br><em>Clear direction.</em></h2><p id="team-description"></p><div class="row"><button class="primary" data-tab="tasks">See what's moving &rarr;</button><button class="quiet" data-tab="people">Meet the team &nearr;</button></div></div><div class="delivery-ring"><strong id="delivery-percent">0%</strong><span>Tasks completed</span></div></div>
+          <div id="stats" class="stats"></div>
+          <div class="two-col"><section class="glass delivery-section"><div class="section-title"><div><p class="eyebrow">DELIVERY PULSE</p><h2>Next on the board</h2></div><button class="quiet" data-tab="tasks">All tasks &nearr;</button></div><div id="upcoming-tasks"></div></section><section class="glass activity-section"><div class="section-title"><div><p class="eyebrow">WORKSPACE JOURNAL</p><h2>Recent activity</h2></div></div><div id="activity"></div></section></div>
+          <section class="onboarding section-gap"><button data-tab="people"><b>01</b><span>People &amp; responsibilities<small>See who's here and their assigned work.</small></span>&nearr;</button><button data-tab="projects"><b>02</b><span>Projects &amp; progress<small>Connect project context to delivery.</small></span>&nearr;</button><button data-tab="manage"><b>03</b><span>Permissions &amp; access<small>Understand who can do what.</small></span>&nearr;</button></section>
+        </section>
+        <section id="tab-graph" class="tab" hidden><p class="fine">Shared team graph. Select a node to read its source-grounded wiki page.</p><iframe id="team-graph" title="Shared team knowledge graph" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></section>
+        <section id="tab-library" class="tab" hidden><div class="library-tools"><input id="library-search" type="search" placeholder="Find a topic, person or decision..." aria-label="Search team knowledge"><select id="library-type" aria-label="Filter by category"><option value="">All categories</option></select></div><div id="library-list" class="topic-grid"></div></section>
+        <section id="tab-people" class="tab" hidden><div class="section-title"><div><p class="eyebrow">THE PEOPLE BEHIND THE WORK</p><h2>Roles. Responsibilities. Real visibility.</h2></div><button class="secondary" data-tab="manage">Members &amp; permissions &nearr;</button></div><label class="filter-field">Find a team member<input id="member-search" type="search" placeholder="Search a name or work role"></label><p id="member-count" class="fine" role="status"></p><div id="member-cards" class="people-grid"></div><details class="team-reference section-gap"><summary>Documented people in the knowledge base</summary><p class="fine">Cited source profiles are separate from membership and access permissions.</p><div id="people-pages" class="topic-grid"></div></details></section>
+        <section id="tab-projects" class="tab" hidden><div class="section-title"><div><p class="eyebrow">PROJECT PORTFOLIO</p><h2>Context meets delivery.</h2><p class="muted">Documented projects, assigned work and task completion in one place. Progress reflects planning tasks, not engineering approval.</p></div></div><label class="filter-field">Find a project<input id="project-search" type="search" placeholder="Search project names or descriptions"></label><div id="project-pages" class="topic-grid"></div></section>
+        <section id="tab-tasks" class="tab" hidden><div class="section-title"><div><p class="eyebrow">DELIVERY BOARD</p><h2>Know what's moving.</h2><p class="muted">Team-entered planning tasks, not verified wiki claims. Select a task to edit when permitted.</p></div><button id="new-task" class="primary">+ New task</button></div><div class="board-filters"><label>Find a task<input id="task-search" type="search" placeholder="Search tasks or notes"></label><label>Project<select id="task-project-filter"><option value="">All projects</option></select></label><label>Assigned to<select id="task-assignee-filter"><option value="">All members</option></select></label></div><p id="task-count" class="fine" role="status"></p><div id="task-board" class="task-board"></div></section>
+        <section id="tab-copilot" class="tab" hidden>
+          <div class="workflow-tabs" role="group" aria-label="Copilot actions"><button data-tool="ask">Ask</button><button data-tool="ingest">Ingest</button><button data-tool="update">Update</button><button data-tool="health">Health</button></div>
+          <p id="ai-notice" class="notice"></p>
+          <section id="tool-ask" class="tool glass"><div class="section-title"><h2>Ask the shared wiki.</h2><button id="new-chat" class="secondary">New chat</button></div><select id="chat-history" aria-label="Your private conversations"><option value="">New conversation</option></select><div id="chat-messages" class="chat-messages"></div><form id="ask-form"><label class="sr-only" for="question">Question</label><textarea id="question" maxlength="4000" rows="3" placeholder="Who works on this project? What decisions have been made?" required></textarea><div class="row"><span class="fine">Sending confirms your question is Public/non-sensitive and approved for Copilot. Your chat is private to your account.</span><button id="ask-submit" class="primary">Ask Copilot &rarr;</button></div></form></section>
+          <form id="tool-ingest" class="tool glass" hidden><p class="eyebrow">CONTRIBUTE TO THE COMMON KNOWLEDGE</p><h2>One document.<br>A shared perspective.</h2><label class="file-drop">Choose a document<input id="ingest-file" type="file" required><small>Up to 25 MiB. PDF, Office, HTML, text/data files and transcripts.</small></label><p class="fine">PDF needs selectable text. Images, scans without text, raw audio/video and encrypted files need a supported export. Incomplete extraction is reported; formulas, macros and scripts never run.</p><label class="check"><input id="ingest-approved" type="checkbox" required>This document is Public/non-sensitive and approved for the team's Copilot service and all team members.</label><button id="ingest-submit" class="primary">Ingest into team wiki &rarr;</button></form>
+          <form id="tool-update" class="tool glass" hidden><h2>Keep the shared story current.</h2><p class="muted">Prepare an isolated proposal. Review the differences and explicitly merge as drafts. Original versions are preserved.</p><label>Current source<select id="update-source" required></select></label><label>New version<input id="update-file" type="file" required></label><label class="check"><input id="update-approved" type="checkbox" required>Both versions and their wiki context are Public/non-sensitive and approved for team Copilot processing.</label><button id="update-submit" class="primary">Prepare update &rarr;</button></form>
+          <form id="tool-health" class="tool glass" hidden><h2>A healthier shared understanding.</h2><p class="muted">Run local validation and a read-only Copilot review. Findings are suggestions, not engineering approval.</p><label class="check"><input id="health-approved" type="checkbox" required>The Public wiki context is approved for the team's Copilot service.</label><button id="health-submit" class="primary">Run health check &rarr;</button></form>
+          <div class="section-title section-gap"><h2>Shared knowledge activity</h2><span class="fine">One Copilot operation at a time per team</span></div><div id="wiki-jobs"></div>
+        </section>
+        <section id="tab-manage" class="tab" hidden>
+          <div class="section-title"><div><p class="eyebrow">PERMISSIONS &amp; ACCESS</p><h2>The right access. Clearly defined.</h2><p class="muted">Every member can read team knowledge. The owner controls invitations, work roles and additional capabilities.</p></div><span class="tag accent" id="permission-owner"></span></div>
+          <div class="two-col"><section class="glass"><p class="eyebrow">GROW YOUR TEAM</p><h2>A code. A common space.</h2><p class="muted">Share this host's address and an invitation code. Teammates create their own account and join with read-only access. You choose their powers below.</p><button id="create-invite" class="primary">Generate invitation code</button><div id="invite-result" class="invite-result" hidden><code id="invite-code"></code><button id="copy-invite" class="secondary">Copy</button><p class="fine">Valid for 7 days / 20 joins. A new code revokes all earlier codes. Treat it as a secret.</p></div><p id="share-address" class="fine"></p></section>
+          <section class="glass"><p class="eyebrow">TEAM COPILOT SERVICE</p><h2>Connected, with permission.</h2><p class="muted">This release uses the host's approved Copilot connection. It does not isolate individual members' Copilot accounts. Only enable team use if your service entitlement and any applicable organization policy permit it.</p><label class="check"><input id="team-ai-approved" type="checkbox">I am authorized to enable this host-managed Copilot service for permitted team members. Only approved Public/non-sensitive content may be processed.</label><div class="row"><button id="save-ai" class="secondary">Save service permission</button><button id="connect-ai" class="secondary">Check connection</button><button id="login-ai" class="quiet">Host sign-in</button><button id="cancel-ai" class="quiet" hidden>Cancel sign-in</button></div><div id="ai-login" class="notice" hidden></div></section></div>
+          <section class="glass section-gap access-section"><p class="eyebrow">MEMBER ACCESS DIRECTORY</p><h2>People &amp; permissions</h2><p class="muted">Expand a person to inspect their role and capabilities. Only the owner can save changes or remove access. Removing a member clears their task assignments.</p><label class="filter-field">Find a member<input id="permission-search" type="search" placeholder="Search names or work roles"></label><p id="permission-count" class="fine" role="status"></p><div id="permission-list"></div></section>
+        </section>
+        <p id="workspace-status" class="fine" role="status"></p>
+        <footer class="workspace-footer">Shared understanding, grounded in evidence. AI pages remain drafts until reviewed.<span>Constellation</span></footer>
+      </div>
+    </section>
+  </main>
+  <dialog id="create-dialog"><form id="create-form"><p class="eyebrow">A FRESH, SEPARATE SPACE</p><h2>Create your team.</h2><label>Team name<input name="name" maxlength="80" placeholder="e.g. Platform Engineering" required></label><label>What does your team do?<textarea name="description" rows="3" maxlength="1000" placeholder="A short introduction for your teammates and newcomers."></textarea></label><p class="fine">Starts empty. Nothing is copied or moved from your personal wiki. You become the owner.</p><div class="row"><button type="button" class="quiet" data-close>Cancel</button><button class="primary">Create team &rarr;</button></div></form></dialog>
+  <dialog id="join-dialog"><form id="join-form"><p class="eyebrow">FIND YOUR PEOPLE</p><h2>Join a team.</h2><label>Invitation code<input name="code" maxlength="100" placeholder="TH-..." required autocomplete="off"></label><p class="fine">You must use the same Team Hub address as the owner. Codes do not connect separate installations across computers.</p><div class="row"><button type="button" class="quiet" data-close>Cancel</button><button class="primary">Join team &rarr;</button></div></form></dialog>
+  <dialog id="task-dialog"><form id="task-form"><h2 id="task-dialog-title">New team task</h2><label>Title<input name="title" maxlength="160" required></label><label>Notes<textarea name="description" rows="3" maxlength="4000"></textarea></label><label>Project<select name="project" id="task-project"></select></label><div class="two-col"><label>Assigned to<select name="assignee" id="task-assignee"></select></label><label>Due date<input name="due" type="date"></label></div><label>Status<select name="status"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select></label><div class="row"><button type="button" class="quiet" data-close>Cancel</button><button class="primary">Save task</button></div></form></dialog>
+  <dialog id="reader-dialog" class="reader-dialog"><button class="close-reader quiet" data-close aria-label="Close page">Close &times;</button><article id="reader" class="prose"></article></dialog>
+  <dialog id="proposal-dialog" class="reader-dialog"><button class="quiet" data-close>Close &times;</button><h2>Review update proposal</h2><div id="proposal-content"></div></dialog>
+</body>
+</html>

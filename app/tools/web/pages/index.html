@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Knowledge, beautifully connected. A single detail is a spark; connected, they become a constellation.">
+  <meta name="author" content="Piyush Pant">
+  <link rel="author" href="https://piyushwithpant.github.io/">
+  <title>Constellation</title>
+  <script src="/theme.js"></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/usage.css">
+  <script src="/markdown.js" defer></script>
+  <script src="/job-status.js" defer></script>
+  <script src="/usage.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true"><defs>
+    <linearGradient id="crimson-rings" x1="0" y1="0" x2="0.35" y2="1"><stop stop-color="#ff8090"/><stop offset=".35" stop-color="#fa3156"/><stop offset=".72" stop-color="#b90935"/><stop offset="1" stop-color="#ff506c"/></linearGradient>
+    <symbol id="audi-rings" viewBox="0 0 210 68"><g fill="none" stroke="currentColor" stroke-width="var(--rings-stroke,2.4)">
+      <circle cx="33" cy="34" r="30"/><circle cx="81" cy="34" r="30"/><circle cx="129" cy="34" r="30"/><circle cx="177" cy="34" r="30"/>
+    </g></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="icon-graph" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="13" cy="18" r="2"/><path d="m8 7 8-1M7 9l5 7m5-8-3 8"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1v15"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+    <symbol id="icon-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14v6Z"/></symbol>
+    <symbol id="icon-health" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  </defs></svg>
+
+  <div id="error" class="error-toast" role="alert" hidden></div>
+  <section id="landing-view" class="landing screen" aria-labelledby="landing-title">
+    <canvas id="landing-galaxy" class="landing-galaxy" aria-hidden="true"></canvas>
+    <div class="landing-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="comet-sky" aria-hidden="true"><div class="comet-flight"></div></div>
+    <main class="landing-main">
+      <div class="hero-copy">
+        <svg class="hero-rings" viewBox="-4 -6 218 80" role="img" aria-label="Audi four rings">
+          <g fill="none" stroke="url(#crimson-rings)" stroke-width="4.2" stroke-linecap="round">
+            <circle class="hero-ring" cx="33" cy="34" r="30" style="--enter-x:-110px;--enter-y:-65px;--enter-turn:-35deg;--ring-delay:0s;--glow-delay:0s"/>
+            <circle class="hero-ring" cx="81" cy="34" r="30" style="--enter-x:-40px;--enter-y:100px;--enter-turn:30deg;--ring-delay:.12s;--glow-delay:.8s"/>
+            <circle class="hero-ring" cx="129" cy="34" r="30" style="--enter-x:40px;--enter-y:-100px;--enter-turn:-30deg;--ring-delay:.24s;--glow-delay:1.6s"/>
+            <circle class="hero-ring" cx="177" cy="34" r="30" style="--enter-x:110px;--enter-y:65px;--enter-turn:35deg;--ring-delay:.36s;--glow-delay:2.4s"/>
+          </g>
+        </svg>
+        <p class="eyebrow"><span class="line"></span><span class="landing-wordmark"><span class="sr-only">CONSTELLATION</span><span aria-hidden="true"><span class="landing-wordmark-letter" style="--letter:0">C</span><span class="landing-wordmark-letter" style="--letter:1">O</span><span class="landing-wordmark-letter" style="--letter:2">N</span><span class="landing-wordmark-letter" style="--letter:3">S</span><span class="landing-wordmark-letter" style="--letter:4">T</span><span class="landing-wordmark-letter" style="--letter:5">E</span><span class="landing-wordmark-letter" style="--letter:6">L</span><span class="landing-wordmark-letter" style="--letter:7">L</span><span class="landing-wordmark-letter" style="--letter:8">A</span><span class="landing-wordmark-letter" style="--letter:9">T</span><span class="landing-wordmark-letter" style="--letter:10">I</span><span class="landing-wordmark-letter" style="--letter:11">O</span><span class="landing-wordmark-letter" style="--letter:12">N</span></span></span></p>
+        <h1 id="landing-title">Knowledge,<br> <em>beautifully</em><br> connected.</h1>
+        <p class="hero-description">A single detail is a spark; connected, they become a constellation.</p>
+        <button id="begin" class="button-light begin-button"><span>Let&rsquo;s begin</span><span class="begin-arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"/></svg></span></button>
+      </div>
+      <div class="hero-art">
+        <div class="art-caption"><span>SEPARATE IDEAS.</span><span>ONE CONNECTED WORLD.</span></div>
+      </div>
+    </main>
+    <footer class="landing-signature"><span class="author-credit">Made by <strong>Piyush Pant</strong></span><span>BUILT FOR CURIOSITY.</span></footer>
+  </section>
+
+  <section id="login-view" class="auth-screen screen" aria-labelledby="login-title" hidden>
+    <header class="welcome-header">
+      <button class="wordmark plain" data-view="landing"><svg class="rings" aria-hidden="true"><use href="#audi-rings"/></svg><span>Constellation</span></button>
+      <button class="text-button" id="skip-login-top">Explore first <span aria-hidden="true">&nearr;</span></button>
+    </header>
+    <main class="auth-main">
+      <div class="auth-intro"><span class="eyebrow">YOUR CONSTELLATION AWAITS</span><h1 id="login-title">Make the connection.</h1><p>Connect your work Copilot account.<br>Explore your knowledge in Constellation.</p></div>
+      <article class="auth-card">
+        <div class="auth-card-head"><svg class="rings" aria-hidden="true"><use href="#audi-rings"/></svg><span id="login-status" class="badge disconnected" role="status">Checking connection</span></div>
+        <h2>Your work. Your Copilot.</h2>
+        <p class="muted">Secure sign-in with <strong>GitHub Copilot</strong>: individual or enterprise-cloud accounts. Your password never enters this app. <a href="/guide.html" target="_blank" rel="noopener noreferrer">First-time guide &nearr;</a></p>
+        <p id="connection-message" class="connection-message disconnected" aria-live="polite">Checking local workspace...</p>
+        <div id="signin" hidden>
+          <p id="signin-instructions">Follow the sign-in instructions.</p>
+          <div class="code-row"><strong id="signin-code"></strong><button id="copy-code" class="button-subtle" type="button" hidden>Copy code</button></div>
+          <p id="copy-message" class="hint" role="status"></p>
+          <a id="signin-link" class="authorization-link" target="_blank" rel="noopener noreferrer">Open work authorization <span aria-hidden="true">&nearr;</span></a>
+          <button id="cancel-login" class="text-button" type="button">Cancel sign-in</button>
+        </div>
+        <div class="auth-actions"><button id="login" class="button-light">Sign in with work account <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button><button id="connect" class="text-button">Check existing connection</button></div>
+        <button id="continue-dashboard" class="button-light" hidden>Enter workspace <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        <div class="auth-security"><span class="status-dot"></span><p>Credentials use your operating system&rsquo;s secure store.<br>Local workspace. Organization-approved AI.</p></div>
+      </article>
+      <button id="skip-login" class="skip-button">Just looking? <span>Skip for now &rarr;</span></button>
+      <p class="auth-footnote">Explore the graph and pages without connecting.<br>Chat and document ingestion unlock when Copilot is connected.</p>
+    </main>
+  </section>
+
+  <main id="workspace" class="workspace" hidden>
+    <div id="workspace-shell">
+    <div id="audie-companion" class="audie-companion" hidden>
+      <div id="audie-speech" class="audie-speech" hidden>
+        <p id="audie-message" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    <button id="space-puppy" class="space-puppy" type="button" aria-label="Chat with Audie, your astronaut puppy" aria-expanded="false" aria-controls="audie-panel" aria-haspopup="dialog" title="Audie - your guide to Constellation. Click to chat.">
+      <span class="space-puppy-caption"><span data-pet-name>Audie</span> &middot; Let's chat</span>
+      <svg viewBox="0 -12 180 220" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="puppy-suit" cx=".35" cy=".22" r=".85"><stop stop-color="#fffdf8"/><stop offset=".5" stop-color="#eff0fa"/><stop offset=".8" stop-color="#c5cde4"/><stop offset="1" stop-color="#8798bb"/></radialGradient>
+          <radialGradient id="puppy-cold-suit" cx=".3" cy=".2" r=".9"><stop stop-color="#fff"/><stop offset=".45" stop-color="#e4f0f8"/><stop offset=".8" stop-color="#b2cfe0"/><stop offset="1" stop-color="#83a9bf"/></radialGradient>
+          <radialGradient id="puppy-ear" cx=".3" cy=".2" r=".9"><stop stop-color="#cf9569"/><stop offset="1" stop-color="#87563e"/></radialGradient>
+        </defs>
+        <ellipse class="puppy-shadow" cx="92" cy="197" rx="43" ry="5" fill="#798cb4" opacity=".18"/>
+        <g class="puppy-float" stroke-linecap="round" stroke-linejoin="round">
+          <path class="puppy-tail" d="M135 160C163 162 169 135 155 135C144 135 152 148 156 143" fill="none" stroke="#d7a170" stroke-width="13"/>
+          <rect class="puppy-backpack puppy-suit-piece" x="43" y="108" width="96" height="65" rx="26" fill="#8999bb" stroke="#627394" stroke-width="2"/>
+          <g class="puppy-belly puppy-suit-piece">
+            <path class="puppy-jacket" d="M54 114C36 122 26 147 36 169C48 197 132 197 147 169C159 144 144 120 127 113Z" fill="url(#puppy-suit)" stroke="#a8b5d2" stroke-width="1.5"/>
+            <ellipse class="puppy-suit-highlight" cx="91" cy="153" rx="43" ry="31" fill="#fff9f0" opacity=".38"/>
+            <path class="puppy-jacket-seam" d="M57 170Q90 184 124 170" fill="none" stroke="#9eabc8" stroke-opacity=".5" stroke-width="2"/>
+            <g class="puppy-coldwear" fill="none" stroke="#96b8cc" stroke-width="1.5">
+              <path d="M48 143Q52 144 57 145M126 145Q131 144 136 143M47 160Q52 161 57 162M127 162Q132 161 137 160M91 130V145M91 175V178"/>
+              <path d="M56 172L70 174M113 174L127 171" stroke-width="3"/>
+            </g>
+            <g class="puppy-chest-badge">
+              <rect class="puppy-coldwear" x="58" y="134" width="68" height="29" rx="6" fill="#f3f9fc" stroke="#b1c8d8" stroke-width=".8"/>
+              <svg x="64" y="138" width="56" height="20" viewBox="0 0 210 68" color="#4b5772" style="--rings-stroke:5.5"><use href="#audi-rings"/></svg>
+            </g>
+          </g>
+          <g class="puppy-boots puppy-suit-piece" fill="url(#puppy-suit)" stroke="#a0aecc" stroke-width="1.5">
+            <ellipse cx="59" cy="183" rx="23" ry="13" transform="rotate(-12 59 183)"/>
+            <ellipse cx="122" cy="183" rx="23" ry="13" transform="rotate(12 122 183)"/>
+          </g>
+          <g class="puppy-paw-pads" fill="#c6aec4">
+            <ellipse cx="59" cy="186" rx="9" ry="5"/><circle cx="48" cy="180" r="3"/><circle cx="57" cy="177" r="3"/><circle cx="66" cy="179" r="3"/>
+            <ellipse cx="122" cy="186" rx="9" ry="5"/><circle cx="113" cy="179" r="3"/><circle cx="122" cy="177" r="3"/><circle cx="131" cy="180" r="3"/>
+          </g>
+          <g class="puppy-arm puppy-suit-piece" fill="url(#puppy-suit)" stroke="#a8b5d2" stroke-width="1.5">
+            <path d="M49 122Q28 123 25 144Q24 159 37 159Q49 158 51 143"/>
+            <path class="puppy-cuff" d="M28 142L43 147" fill="none" stroke="#cb7e96" stroke-width="5"/>
+            <ellipse class="puppy-paw" cx="34" cy="154" rx="12" ry="10"/>
+            <path class="puppy-paw-lines" d="M30 152L30 156M36 153L37 157" fill="none" stroke="#c1c9de"/>
+          </g>
+          <g class="puppy-head">
+            <circle class="puppy-helmet" cx="91" cy="60" r="68" fill="#28394c" stroke="url(#puppy-suit)" stroke-width="2"/>
+            <g class="puppy-coldwear">
+              <circle cx="91" cy="60" r="68" fill="url(#puppy-cold-suit)" stroke="#9ab6cd" stroke-width="2"/>
+              <circle cx="91" cy="60" r="59" fill="#c9dfe9" stroke="#f5fbff" stroke-width="8"/>
+              <circle cx="91" cy="60" r="63" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="1 5"/>
+            </g>
+            <g class="puppy-face" transform="translate(18 14) scale(.49)" stroke="#654735" stroke-width="4">
+              <g class="puppy-ear-perk puppy-ear-perk-left"><path class="puppy-ear puppy-ear-left" d="M83 71C45 47 20 79 31 130C36 154 51 179 67 172C87 164 97 99 83 71Z" fill="url(#puppy-ear)"/></g>
+              <g class="puppy-ear-perk puppy-ear-perk-right"><path class="puppy-ear puppy-ear-right" d="M216 71C253 47 280 79 269 130C264 154 250 179 233 172C214 164 203 99 216 71Z" fill="url(#puppy-ear)"/></g>
+              <path d="M50 128C50 67 88 29 150 29S250 67 250 128C250 192 210 229 150 229S50 192 50 128Z" fill="#f4dfbc"/>
+              <path d="M129 37C127 25 141 13 153 14C149 23 148 30 152 36C157 22 169 19 180 24C171 29 168 35 169 40" fill="#f4dfbc"/>
+              <path d="M82 124C82 96 97 75 114 75S142 95 142 119C142 147 125 163 108 163S82 147 82 124Z" fill="#d1a070" stroke="none"/>
+              <path d="M99 100Q108 91 118 96M183 96Q193 91 201 100" fill="none" stroke-width="4"/>
+              <g class="puppy-eye-expression"><g class="puppy-eyes" stroke="none">
+                <ellipse cx="112" cy="128" rx="11" ry="14" fill="#362c28"/><ellipse cx="190" cy="128" rx="11" ry="14" fill="#362c28"/>
+                <circle cx="115" cy="123" r="3.5" fill="#fff9ec"/><circle cx="193" cy="123" r="3.5" fill="#fff9ec"/>
+                <circle cx="108" cy="134" r="1.5" fill="#fff9ec" opacity=".65"/><circle cx="186" cy="134" r="1.5" fill="#fff9ec" opacity=".65"/>
+              </g></g>
+              <ellipse cx="88" cy="159" rx="15" ry="9" fill="#eca78b" opacity=".6" stroke="none"/>
+              <ellipse cx="214" cy="159" rx="15" ry="9" fill="#eca78b" opacity=".6" stroke="none"/>
+              <path d="M112 170C112 150 130 137 151 137S190 150 190 170C190 192 171 206 151 206S112 192 112 170Z" fill="#fff1d6" stroke="none"/>
+              <path d="M140 154C145 150 157 150 162 154C165 158 158 166 151 166S137 158 140 154Z" fill="#47362e" stroke="none"/>
+              <path d="M151 167V174M134 174C137 181 145 183 151 176C157 183 166 181 169 174" fill="none" stroke-width="3.5"/>
+              <g class="puppy-tongue" fill="#ed9eaa" stroke="#bf7888" stroke-width="2.5">
+                <path d="M142 181Q151 185 160 181V188C160 199 142 199 142 188Z"/>
+                <path d="M151 186V192" fill="none"/>
+              </g>
+            </g>
+            <g class="puppy-helmet">
+            <circle cx="91" cy="60" r="66" fill="none" stroke="#d6f5ff" stroke-opacity=".35" stroke-width="1"/>
+            <path d="M35 32Q46 8 77 2M29 43L28 50" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M141 99L147 90" stroke="#d6f5ff" stroke-opacity=".4" stroke-width="2"/>
+            <rect x="18" y="49" width="11" height="25" rx="5.5" fill="url(#puppy-suit)" stroke="#a8b5d2" stroke-width="1.5"/>
+            <rect x="153" y="49" width="11" height="25" rx="5.5" fill="url(#puppy-suit)" stroke="#a8b5d2" stroke-width="1.5"/>
+            <circle cx="158.5" cy="61" r="2.5" fill="#9be4d7"/>
+            </g>
+          </g>
+          <g class="puppy-coldwear puppy-neck-warmer" stroke-linecap="round">
+            <path d="M58 120Q91 137 125 120L122 132Q91 147 61 132Z" fill="#619ba8" stroke="#457d91" stroke-width="1.5"/>
+            <path d="M66 128Q91 140 118 128" fill="none" stroke="#bfe7ee" stroke-width="2"/>
+          </g>
+          <g class="puppy-collar puppy-suit-piece" fill="none">
+            <path d="M60 123Q91 136 123 123" stroke="#7d8ba9" stroke-width="9"/>
+            <path d="M61 121Q91 133 122 121" stroke="#f1effa" stroke-width="5"/>
+          </g>
+          <g class="puppy-wave puppy-arm puppy-suit-piece" fill="url(#puppy-suit)" stroke="#a8b5d2" stroke-width="1.5">
+            <path d="M133 122Q153 123 157 144Q160 158 147 160Q135 159 133 145"/>
+            <path class="puppy-cuff" d="M140 145L155 141" fill="none" stroke="#cb7e96" stroke-width="5"/>
+            <ellipse class="puppy-paw" cx="150" cy="154" rx="12" ry="10"/>
+            <path class="puppy-paw-lines" d="M146 153L145 157M152 152L152 156" fill="none" stroke="#c1c9de"/>
+          </g>
+          <g class="puppy-affection" fill="#eaa7ca">
+            <path d="M14 29C1 21 7 13 13 19C20 11 28 20 14 29Z"/>
+            <path d="M164 18C151 10 157 2 163 8C170 0 178 9 164 18Z"/>
+          </g>
+        </g>
+      </svg>
+    </button>
+    </div>
+    <section id="audie-panel" class="audie-panel" role="dialog" aria-modal="false" aria-labelledby="audie-panel-title" hidden>
+      <header class="audie-panel-header">
+        <span class="audie-avatar" aria-hidden="true"><svg class="icon"><use href="#icon-spark"/></svg></span>
+        <div><h2 id="audie-panel-title"><span data-pet-name>Audie</span> <span class="audie-presence" aria-hidden="true"></span></h2><p>Your guide to Constellation &middot; Powered by Copilot</p></div>
+        <button id="audie-new" class="quiet-icon" type="button" aria-label="New Audie conversation" title="New conversation"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+        <button id="audie-close" class="quiet-icon" type="button" aria-label="Close Audie chat"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </header>
+      <details class="audie-context"><summary>Chat details</summary><p id="audie-scope"></p><div class="audie-history-row"><label for="audie-history" class="sr-only">Audie conversations</label><select id="audie-history"><option value="">New conversation</option></select><button id="audie-delete" class="quiet-icon" type="button" aria-label="Delete this Audie conversation" title="Delete conversation" disabled><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg></button></div></details>
+      <div id="audie-chat-scroll" class="audie-chat-scroll">
+        <div id="audie-welcome" class="audie-welcome"><h3>Hi, I'm <span data-pet-name>Audie</span>.</h3><p>Your guide to Constellation. Ask about your knowledge, or how to get started.</p><div class="audie-prompts"><button type="button" data-audie-prompt="How do I ingest a document?">How do I ingest a doc?</button><button type="button" data-audie-prompt="Who is ">Who's X?</button><button type="button" data-audie-prompt="How do I update a source?">How do I update a source?</button></div></div>
+        <div id="audie-messages" role="log" aria-label="Conversation with Audie" aria-live="polite" aria-relevant="additions text"></div>
+      </div>
+      <div class="audie-panel-footer">
+        <p id="audie-error" class="message-error" role="alert" hidden></p><button id="audie-reload" class="text-button" type="button" hidden>Retry loading conversation</button>
+        <form id="audie-form" class="audie-composer"><label class="sr-only" for="audie-input">Your question for Audie</label><textarea id="audie-input" rows="1" maxlength="4000" placeholder="Ask Audie..." enterkeyhint="send" aria-describedby="audie-scope-hint"></textarea><button id="audie-send" type="submit" aria-label="Send approved Public question to Audie" aria-describedby="audie-scope-hint" title="Sending confirms this question is Public/non-sensitive and approved for Copilot." disabled><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="5" cy="8" rx="2.4" ry="3" transform="rotate(-24 5 8)"/><ellipse cx="10" cy="5.5" rx="2.3" ry="3"/><ellipse cx="16" cy="6" rx="2.3" ry="3" transform="rotate(12 16 6)"/><ellipse cx="20" cy="10" rx="2.3" ry="2.9" transform="rotate(30 20 10)"/><path d="M7 14C8 11 11 10 13 11S16 13 18 15C22 20 17 22 13 20C10 22 4 21 5 17Z"/></g></svg></button></form>
+        <p id="audie-scope-hint" class="sr-only">Sending confirms your question is Public/non-sensitive and approved for Copilot.</p>
+        <p id="audie-status" class="audie-status" role="status" hidden></p>
+      </div>
+    </section>
+    <header class="workspace-header">
+      <a class="workspace-brand" href="/" data-view="landing" aria-label="Constellation home"><svg class="rings" aria-hidden="true"><use href="#audi-rings"/></svg><span><span class="workspace-wordmark">Constellation</span><small id="active-kg-name" class="active-kg-name"></small></span></a>
+      <nav class="workspace-nav" aria-label="Workspace navigation">
+        <a href="/dashboard" data-view="graph" id="graph-tab"><svg class="icon" aria-hidden="true"><use href="#icon-graph"/></svg><span>Explore graph</span></a>
+        <a href="/pages" data-view="pages"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Knowledge library</span></a>
+        <a href="/copilot" data-view="search" id="search-tab"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg><span>Copilot</span></a>
+        <a href="/settings" data-view="settings"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><span>Settings</span></a>
+        <a href="/teams#team-details" id="team-details-open" hidden><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg><span>Team details</span></a>
+      </nav>
+      <section id="usage-credit-popover" class="usage-credit-popover" popover role="dialog" aria-labelledby="usage-credit-heading">
+        <header><h2 id="usage-credit-heading">Credit status</h2><button type="button" class="quiet-icon" popovertarget="usage-credit-popover" popovertargetaction="hide" aria-label="Close credit status" autofocus><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></header>
+        <div id="usage-credit-gauge" class="usage-credit-gauge" aria-hidden="true"></div>
+        <div class="usage-credit-summary">
+          <div><span id="usage-credit-label">Remaining</span><strong id="usage-credit-value">&mdash;</strong><small id="usage-credit-remaining-amount"></small></div>
+          <div id="usage-credit-used"><span>Used</span><strong id="usage-credit-used-value">&mdash;</strong><small id="usage-credit-used-amount"></small></div>
+        </div>
+        <p id="usage-credit-detail" role="status"></p>
+        <p id="usage-credit-updated" class="usage-credit-note"></p>
+        <button id="usage-credit-login" type="button" class="button-subtle" hidden>Log in to GitHub &nearr;</button>
+        <footer id="usage-credit-unit">Account-wide allowance</footer>
+      </section>
+      <div class="workspace-vessel" role="group" aria-label="Workspace controls">
+        <svg class="vessel-art" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="vessel-metal" x1="0" y1="0" x2="0.2" y2="1">
+              <stop class="vessel-metal-bright" offset="0"/><stop class="vessel-metal-mid" offset=".45"/><stop class="vessel-metal-dark" offset="1"/>
+            </linearGradient>
+            <linearGradient id="vessel-glass" x1="0" y1="0" x2="0" y2="1">
+              <stop class="vessel-glass-bright" offset="0"/><stop class="vessel-glass-dark" offset="1"/>
+            </linearGradient>
+            <radialGradient id="vessel-thrust">
+              <stop offset="0" stop-color="#ff8090"/><stop offset=".35" stop-color="#fa3156" stop-opacity=".8"/><stop offset="1" stop-color="#b90935" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="vessel-exhaust">
+              <stop offset="0" stop-color="#ff8090"/><stop offset=".25" stop-color="#fa3156" stop-opacity=".9"/><stop offset="1" stop-color="#b90935" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g class="vessel-drives"><ellipse cx="350" cy="44" rx="10" ry="16"/><ellipse cx="350" cy="88" rx="10" ry="16"/></g>
+          <g class="vessel-plumes">
+            <path class="vessel-plume" d="M347 35C360 35 369 40 378 44C367 49 359 54 347 54Z"/>
+            <path class="vessel-plume" d="M347 79C360 79 369 84 378 88C367 93 359 98 347 98Z"/>
+          </g>
+          <path class="vessel-underbody" d="M39 91H319L306 112H51L31 102Z"/>
+          <path class="vessel-body" d="M39 24H306L324 36V96L308 108H39L9 87V46Z"/>
+          <path class="vessel-topside" d="M39 24 53 16H298L306 24Z"/>
+          <path class="vessel-roof-panels" d="M66 18H113V23H66ZM125 18H218V23H125ZM230 18H284V23H230Z"/>
+          <path class="vessel-superstructure" d="M253 16V10H288L298 16Z"/>
+          <path class="vessel-bridge-glass" d="M15 48 32 35V60L15 66Z"/>
+          <path class="vessel-bow" d="M9 71H32V96L9 83Z"/>
+          <path class="vessel-nose-armor" d="M14 74H25V84L14 79Z"/>
+          <g class="vessel-engine-bank">
+            <path class="vessel-engine-pod" d="M309 29H342L349 35V55L342 61H309ZM309 73H342L349 79V99L342 105H309Z"/>
+            <path class="vessel-engine-face" d="M340 35H349V55H340ZM340 79H349V99H340Z"/>
+            <path class="vessel-engine-vents" d="M316 37H333M316 44H333M316 51H333M316 81H333M316 88H333M316 95H333"/>
+            <path class="vessel-engine-light" d="M348 38V52M348 82V96"/>
+          </g>
+          <path class="vessel-console" d="M40 77H306V99L298 108H48L40 100Z"/>
+          <path class="vessel-module vessel-fullscreen-module" d="M84 76H135L144 84V108H93L84 100Z"/>
+          <path class="vessel-module vessel-theme-module" d="M160 76H211L220 84V108H169L160 100Z"/>
+          <path class="vessel-module vessel-usage-module" d="M236 76H287L296 84V108H245L236 100Z"/>
+          <g class="vessel-canopy">
+            <path class="vessel-window" d="M47 31H300L306 37V68L300 74H41V37Z"/>
+            <path class="vessel-window-shine" d="M53 34H295"/>
+            <path class="vessel-canopy-rim" d="M47 74H300"/>
+          </g>
+          <path class="vessel-panel-lines" d="M37 33V98M50 104H79M271 104H299M52 27H294"/>
+          <g class="vessel-running-lights"><path d="M18 72H27M310 65H321"/></g>
+          <g class="vessel-fasteners"><circle cx="47" cy="38" r="1"/><circle cx="300" cy="38" r="1"/><circle cx="47" cy="68" r="1"/><circle cx="300" cy="68" r="1"/></g>
+        </svg>
+        <div id="workspace-switcher" class="workspace-switcher" hidden>
+        <button id="workspace-menu-toggle" class="workspace-menu-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="workspace-menu">
+          <svg class="workspace-emblem" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="3"/></svg>
+          <span class="workspace-flight-label"><small>YOUR SPACE</small><strong id="workspace-current">Personal workspace</strong></span>
+          <svg class="workspace-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+        </button>
+        <div id="workspace-menu" class="workspace-menu" role="menu" aria-label="Switch workspace" hidden><p class="workspace-menu-account">SIGNED IN AS <strong id="workspace-account"></strong></p><button type="button" role="menuitemradio" aria-checked="true" data-workspace="personal"><span class="workspace-choice-icon">P</span><span><strong>Personal workspace</strong><small>Your private knowledge</small></span><span class="workspace-choice-check" aria-hidden="true"></span></button><button type="button" role="menuitemradio" aria-checked="false" data-workspace="team"><span class="workspace-choice-icon team-choice-icon">T</span><span><strong>Team workspace</strong><small>Build knowledge together</small></span><span class="workspace-choice-check" aria-hidden="true"></span></button></div>
+        </div>
+        <button id="connection-toggle" class="connection-pill" title="Log in to Copilot">Log in<span class="pill-arrow" aria-hidden="true">&nearr;</span></button>
+        <div class="workspace-display-controls" role="group" aria-label="Display controls">
+          <button id="workspace-fullscreen" class="quiet-icon" type="button" aria-label="Enter fullscreen" title="Enter fullscreen" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="fullscreen-expand" d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/><path class="fullscreen-contract" d="M3 8h5V3m8 0v5h5M8 21v-5H3m18 0h-5v5"/></svg></button>
+          <button class="theme-toggle quiet-icon" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="theme-moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button id="usage-beacon" class="usage-beacon" type="button" aria-label="Show credit status" aria-describedby="usage-beacon-tooltip" aria-haspopup="dialog" aria-expanded="false" aria-controls="usage-credit-popover" popovertarget="usage-credit-popover">
+        <svg class="usage-symbol usage-dial" viewBox="0 2 40 40" preserveAspectRatio="none" aria-hidden="true">
+          <defs><mask id="usage-flow-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40"><path class="usage-flow-limit" d="M6 24A14 14 0 0 1 34 24" pathLength="100" fill="none" stroke="white" stroke-width="5" stroke-dasharray="0 100"/></mask></defs>
+          <path class="usage-symbol-track" d="M6 24A14 14 0 0 1 34 24" pathLength="100"/>
+          <path class="usage-dial-ticks" d="M9 22L10 22.2M12 16L12.5 16.5M20 12.5V13.2M28 16L27.5 16.5M31 22L30 22.2"/>
+          <path class="usage-symbol-fill usage-dial-meter" d="M6 24A14 14 0 0 1 34 24" pathLength="100" stroke-dasharray="0 100"/>
+          <path class="usage-dial-flow" d="M6 24A14 14 0 0 1 34 24" pathLength="100" mask="url(#usage-flow-mask)"/>
+          <path class="usage-dial-needle" d="M20 24V15"/>
+          <path class="usage-dial-empty" d="M17 27L23 21"/>
+          <g class="usage-fuel-labels"><text x="6" y="33" text-anchor="middle">E</text><text x="34" y="33" text-anchor="middle">F</text></g>
+          <text class="usage-symbol-unlimited" x="20" y="27" text-anchor="middle">&#8734;</text>
+        </svg>
+        <span id="usage-beacon-tooltip" class="usage-beacon-tooltip" role="tooltip">Show credit status</span>
+      </button>
+        </div>
+      </div>
+    </header>
+    <section id="graph-view" aria-label="Knowledge workspace">
+      <iframe id="graph" title="Wiki knowledge graph" allowfullscreen sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+    </section>
+    <section id="teams-view" class="unified-team-view" aria-labelledby="teams-title" hidden>
+      <h1 id="teams-title" class="sr-only" tabindex="-1">Team workspace</h1>
+      <div id="team-entry" class="team-entry"><span class="eyebrow">ONE ACCOUNT. YOUR WORKSPACES.</span><h2>Your team.<br>Your connected knowledge.</h2><p id="team-entry-message" role="status">Use your connected Copilot account. No separate local Team Hub password.</p><div><button id="team-entry-connect" class="button-light" data-view="login">Connect Copilot</button><button id="team-entry-retry" class="button-subtle" hidden>Enter team workspace</button></div><p id="team-link-note" class="hint" hidden>Already created a Team Hub account? <a href="http://127.0.0.1:8766/" target="_blank" rel="noopener noreferrer">Sign in to that account once</a>, then retry here to link it without losing your teams.</p></div>
+      <iframe id="team-frame" title="Team workspace" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads" hidden></iframe>
+      <section id="team-details-view" class="team-details-view" aria-label="Team details" hidden><iframe id="team-details-frame" title="Team people, projects, tasks and permissions" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></section>
+    </section>
+    <div id="workspace-content" class="workspace-content">
+      <section id="pages-view" class="workspace-page" aria-labelledby="pages-title" hidden>
+        <h1 id="pages-title" class="sr-only" tabindex="-1">Knowledge library</h1>
+        <nav id="library-breadcrumbs" class="library-breadcrumbs" aria-label="Library location"></nav>
+        <p id="catalog-message" class="hint" role="status"></p>
+        <div id="library-browse" class="library-browse">
+          <div class="library-toolbar"><label class="page-search"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="search" type="search" placeholder="Find a topic, person or source..." aria-label="Find a wiki page"><span class="library-search-hint" aria-hidden="true">SEARCH YOUR WIKI</span></label></div>
+          <div class="library-section-heading"><h2 id="library-section-title" tabindex="-1">Explore by category</h2><span id="library-count" role="status"></span></div>
+          <div id="pages" class="library-directory" aria-label="Knowledge categories"></div>
+        </div>
+        <div id="library-reader" class="library-reader" hidden>
+            <article id="reading-article" class="reading-article" aria-label="Wiki page" aria-busy="false">
+              <div id="reading-message" class="reading-message" role="status">Choose a topic to read its information.</div>
+              <div id="reading-page" hidden>
+                <header class="reading-header"><h2 id="reading-title" tabindex="-1"></h2><p id="reading-description"></p><div id="reading-meta" class="reading-meta"></div></header>
+                <nav id="reading-mobile-toc" class="reading-mobile-toc" aria-label="Page outline"></nav>
+                <div id="reading-body" class="reading-prose"></div>
+                <section id="reading-sources" class="reading-sources" aria-label="Original sources"></section>
+                <footer class="reading-footer"><div id="reading-links"></div><p id="reading-disclaimer">Knowledge aid, not engineering approval. Check the cited evidence.</p></footer>
+              </div>
+            </article>
+          <aside class="reading-outline" aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p><nav id="reading-toc"></nav></aside>
+        </div>
+      </section>
+      <section id="search-view" class="copilot-workspace" aria-label="Copilot workspace" hidden>
+        <button id="sidebar-shade" class="sidebar-shade" aria-label="Close Copilot sidebar" hidden></button>
+        <aside id="copilot-sidebar" class="copilot-sidebar" aria-label="Copilot navigation">
+          <div class="sidebar-heading"><span>YOUR WORKSPACE</span><button id="sidebar-close" class="quiet-icon" aria-label="Close Copilot sidebar"><svg class="icon" aria-hidden="true"><use href="#icon-panel"/></svg></button></div>
+          <nav class="copilot-nav" aria-label="Copilot actions">
+            <button id="new-chat" class="sidebar-action"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span>Search &amp; ask</span><span class="action-hint">New</span></button>
+            <a href="/copilot/ingest" data-view="ingest" id="ingest-tab" class="sidebar-action"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg><span>Ingest a document</span><span id="ingest-lock" aria-label="Sign-in required" hidden>&#128274;</span></a>
+            <a href="/copilot/update" data-view="update" class="sidebar-action"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><span>Update knowledge</span></a>
+            <a href="/copilot/health" data-view="health" class="sidebar-action"><svg class="icon" aria-hidden="true"><use href="#icon-health"/></svg><span>Health check</span></a>
+            <a href="/copilot/review" data-view="review" class="sidebar-action"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Review &amp; edit</span></a>
+          </nav>
+          <div class="history-heading"><span>Recent chats</span><button id="history-new" class="quiet-icon" aria-label="Start a new chat"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></button></div>
+          <div id="chat-history" class="chat-history"><p class="history-empty">Your conversations will appear here.</p></div>
+          <div class="sidebar-footer"><span class="local-history-dot"></span><span><span id="chat-history-location">History saved on this PC</span><small>Constellation</small></span></div>
+        </aside>
+        <div class="copilot-stage">
+          <header class="copilot-stage-header"><div><button id="sidebar-open" class="quiet-icon" aria-label="Open Copilot sidebar" aria-controls="copilot-sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-panel"/></svg></button><span class="stage-label">Copilot <span>/</span></span><h1 id="copilot-page-title" tabindex="-1">Search &amp; ask</h1></div><span class="read-only-label" id="copilot-scope">READ-ONLY WIKI CHAT</span></header>
+          <section id="chat-view" class="chat-stage" aria-label="Chat">
+            <div id="chat-scroll" class="chat-scroll">
+              <div id="chat-welcome" class="chat-welcome">
+                <div class="chat-emblem"><svg class="copilot-emblem" viewBox="0 0 24 24" role="img" aria-label="Copilot">
+                  <defs><linearGradient id="copilot-emblem-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3d4"/><stop offset=".48" stop-color="#d9c0f0"/><stop offset="1" stop-color="#8ed8eb"/></linearGradient></defs>
+                  <use href="#icon-spark" fill="none" stroke="url(#copilot-emblem-fill)" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg></div>
+                <p class="eyebrow">CONSTELLATION / COPILOT</p><h2>What would you like<br>to <em>connect?</em></h2><p>Ask your knowledge. Follow an idea. Find the evidence.</p>
+              </div>
+              <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation"></div>
+            </div>
+            <div class="composer-dock">
+              <div id="chat-connection-note" class="chat-connection-note" hidden>Connect Copilot to ask a question. Your saved chats stay available. <button class="text-button" data-view="login">Connect &nearr;</button></div>
+              <form id="assistant-form" class="chat-composer">
+                <label class="sr-only" for="ask-input">Ask about your knowledge</label><textarea id="ask-input" rows="1" placeholder="Ask about your knowledge..." maxlength="4000" aria-describedby="chat-scope-hint"></textarea>
+                <button id="send-chat" type="submit" class="ask-send" aria-label="Send approved Public question to Copilot" aria-describedby="chat-scope-hint" title="Sending confirms this question is Public/non-sensitive and approved for Copilot." disabled><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+              </form>
+              <p id="chat-scope-hint" class="sr-only">Sending confirms this question is Public/non-sensitive and approved for Copilot.</p>
+              <p id="assistant-notice" class="assistant-notice" role="status">Copilot can make mistakes. Check the evidence. Chats do not change your wiki.</p>
+              <div id="chat-suggestions" class="prompt-suggestions"><button type="button" data-prompt="Which projects are documented in this wiki?">Explore a project <span>&nearr;</span></button><button type="button" data-prompt="Who works on these projects, and what are their roles?">Find the right people <span>&nearr;</span></button><button type="button" data-prompt="What open questions and missing evidence are documented?">Find the gaps <span>&nearr;</span></button></div>
+            </div>
+          </section>
+          <section id="ingest-view" class="copilot-action-page" hidden>
+            <div class="action-page-heading"><span class="eyebrow">BUILD YOUR KNOWLEDGE</span><h2>A document.<br><em>A new perspective.</em></h2><p>Copilot reads your source, connects the ideas, and creates cited wiki drafts.</p></div>
+            <div class="upload-card">
+              <fieldset id="upload-controls">
+                <label class="drop" id="drop"><input id="file" type="file" aria-label="Choose a document"><span class="upload-orbit"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg></span><strong id="filename">Drop a document. Start a connection.</strong><span>Choose a file or drag it here &middot; 25 MiB max</span><span class="format-list">PDF &nbsp; DOCX &nbsp; XLSX &nbsp; CSV &nbsp; PPTX &nbsp; HTML &nbsp; TXT &amp; more</span></label>
+                <p class="hint format-note">PDF needs selectable text. Office files, saved HTML, text/data files and VTT/SRT transcripts are supported. Images, scans without text, raw audio/video and encrypted files need a supported export. Partial coverage is reported; formulas, macros and scripts never run.</p>
+                <label class="consent"><input id="approved" type="checkbox"><span>This source is Public/non-sensitive and permitted for my approved Copilot service.</span></label>
+                <button id="ingest" class="button-light" disabled>Ingest with Copilot <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+              </fieldset>
+              <div id="ingest-gate" class="ingest-gate" hidden><span class="gate-icon" aria-hidden="true">&#8599;</span><h2>A connection opens possibilities.</h2><p>Connect your work Copilot account to ingest documents.<br>You can still explore every existing page and connection.</p><button class="button-light" data-view="login">Connect Copilot <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+            </div>
+            <section class="jobs"><div class="section-heading"><h2>Ingestion activity</h2><span class="hint">One source at a time. Every step recorded.</span></div><div id="jobs" aria-live="polite"><p class="empty">Your next discovery starts with a document.</p></div></section>
+            <p class="panel-disclaimer">Your files stay local. AI inference uses your approved Copilot service. New pages remain drafts until reviewed.</p>
+          </section>
+          <section id="update-view" class="copilot-action-page" hidden>
+            <div class="action-page-heading"><span class="eyebrow">KEEP THE STORY CURRENT</span><h2>Knowledge evolves.<br><em>Keep the context.</em></h2><p>Give Copilot instructions, a new document version, or both. Review the proposed changes before applying them.</p></div>
+            <div class="workflow-card"><h3>A correction. A connection. A new version.</h3><p class="hint">Ask Copilot to revisit existing evidence, or compare a replacement document. Nothing enters your wiki until you review and merge. Instructions guide the work; they are not evidence for invented facts or connections.</p>
+              <label class="workflow-field" for="update-source">Current Public source <span class="hint">Required for a replacement document; optional focus for instructions.</span><select id="update-source"><option value="">All existing Public knowledge (instructions only)</option></select></label>
+              <label class="workflow-field" for="update-instructions">What should Copilot update? <span class="hint">Optional with a document. Up to 4000 characters.</span><textarea id="update-instructions" rows="4" maxlength="4000" placeholder="Check the existing sources for a missing connection between a person and a project. Explain any missing evidence." aria-describedby="update-input-hint"></textarea></label>
+              <label class="workflow-field" for="update-file">New version document <span class="hint">Optional with instructions.</span><input id="update-file" type="file"></label>
+              <p id="update-input-hint" class="hint">Provide instructions or a document, or both. With instructions only, no source version is created. If evidence is missing, Copilot explains the gap instead of inventing a change.</p>
+              <p class="hint">25 MiB max. PDF (selectable text), DOCX, XLSX/XLSM, CSV/TSV, PPTX, saved HTML, text/data files and VTT/SRT match Ingest. Both versions keep their originals and citations. Unreadable or partial coverage is reported; formulas, macros and scripts never run.</p>
+              <label class="consent"><input id="update-approved" type="checkbox"><span>My instructions, any document and the relevant Public wiki context are non-sensitive and approved for my Copilot service.</span></label>
+              <button id="prepare-update" class="button-light" disabled>Prepare update with Copilot</button><p id="update-status" class="hint workflow-status" role="status"></p>
+            </div>
+            <section class="jobs"><div class="section-heading"><h2>Update proposals</h2><span class="hint">Compare. Review. Merge as drafts.</span></div><div id="update-jobs" aria-live="polite"></div></section>
+            <p class="action-note">Adding a different document? <a href="/copilot/ingest" data-view="ingest">Use Ingest a document &nearr;</a></p>
+          </section>
+          <section id="health-view" class="copilot-action-page" hidden>
+            <div class="action-page-heading"><span class="eyebrow">MAKE ROOM FOR TRUST</span><h2>A clearer picture.<br><em>Fewer loose ends.</em></h2><p>A place to find gaps, review evidence, and keep your knowledge useful.</p></div>
+            <div class="health-review"><div><span class="eyebrow">PAGE REVIEW METADATA</span><strong id="health-review">&mdash;</strong><p>pages awaiting human review</p></div><a href="/copilot/review" data-view="review" class="button-subtle">Review pages &nearr;</a></div>
+            <div class="workflow-card"><h3>Check the structure. Question the claims.</h3><p class="hint">Local tools check schemas, links, citations, original hashes, and graph freshness. Copilot reviews only Public pages and evidence for contradictions, gaps and possibly outdated claims. Coverage and limitations are included in each report. A scan never edits or approves knowledge.</p>
+              <label class="consent"><input id="health-approved" type="checkbox"><span>The wiki's explicitly Public pages and evidence are non-sensitive and approved for my Copilot service.</span></label>
+              <button id="run-health" class="button-light" disabled>Run health check with Copilot</button><p id="health-status" class="hint workflow-status" role="status"></p>
+            </div>
+            <section class="jobs"><div class="section-heading"><h2>Health reports</h2><span class="hint">Read-only checks. Evidence, not approval.</span></div><div id="health-jobs" aria-live="polite"></div></section>
+          </section>
+          <section id="review-view" class="copilot-action-page review-workspace" hidden>
+            <div class="action-page-heading"><span class="eyebrow">HUMAN KNOWLEDGE. HUMAN JUDGEMENT.</span><h2>Make it clearer.<br><em>Make it reviewed.</em></h2><p>Approve a draft or make a manual correction and publish it directly. No AI call, no extra draft step.</p></div>
+            <div class="workflow-card">
+              <label class="workflow-field" for="review-select">Wiki page<select id="review-select"><option value="">Select a page to review</option></select></label>
+              <div class="review-toolbar"><button id="review-reload" type="button" class="button-subtle">Reload page list</button><button id="review-discard" type="button" class="button-subtle" hidden>Discard edits</button><a id="review-open-page" class="button-subtle" target="_blank" rel="noopener" hidden>Read page &amp; original sources</a><span id="review-page-meta" class="hint"></span></div>
+              <p id="review-access" class="hint workflow-status" role="status"></p>
+              <form id="page-review-form" hidden>
+                <p class="hint">Edit the page text below. Stored sources, relationships and classification stay unchanged. Keep claims cited and check the original evidence before approving.</p>
+                <div class="review-editor-grid">
+                  <label class="workflow-field" for="review-body">Page content (Markdown)<textarea id="review-body" maxlength="262144" rows="18" spellcheck="false"></textarea></label>
+                  <div class="review-preview-panel"><h3>Reading preview</h3><div id="review-preview" class="reading-body"></div></div>
+                </div>
+                <label class="workflow-field" for="reviewer-name">Human reviewer<input id="reviewer-name" type="text" maxlength="80" required autocomplete="name" placeholder="Your name"></label>
+                <label class="consent"><input id="review-approved" type="checkbox" required><span>I have reviewed this page and its cited evidence and approve publishing this version as reviewed.</span></label>
+                <button id="review-publish" type="submit" class="button-light" disabled>Approve page</button>
+              </form>
+              <p id="review-result" class="hint workflow-status" role="status"></p>
+            </div>
+            <p class="panel-disclaimer">Publishing sets the page to stable/reviewed, records your name and review date, and refreshes the graph and library. Validation errors and newer edits must be resolved first. AI-generated changes still start as drafts.</p>
+          </section>
+        </div>
+      </section>
+      <section id="settings-view" class="workspace-page" aria-labelledby="settings-title" hidden>
+        <div class="page-heading"><div><p class="eyebrow">CONSTELLATION / SETTINGS</p><h1 id="settings-title" tabindex="-1">Your space.<br><em>Thoughtfully managed.</em></h1><p>Connections, knowledge transfer, and a place to keep things in good shape.</p></div></div>
+        <section class="setting-connection"><div class="settings-connection-icon" aria-hidden="true"><svg class="icon"><use href="#icon-spark"/></svg></div><div><span class="eyebrow">COPILOT CONNECTION</span><h2 id="settings-connection">Checking connection</h2><p class="card-description">GitHub.com or your configured enterprise-cloud host. Your password never enters this app.</p><a href="/guide.html" target="_blank" rel="noopener noreferrer">Open the first-time guide &nearr;</a></div><button class="button-subtle" id="settings-connect">Manage connection &nearr;</button></section>
+        <section class="settings-usage-entry"><div><h2>Usage &amp; credits</h2><p>View your GitHub Copilot allowance and reported credit costs for document ingestion, updates, and chats.</p></div><button class="button-subtle" data-view="usage">View usage &nearr;</button></section>
+        <div class="settings-sections">
+          <section class="settings-section" aria-labelledby="knowledge-settings-title"><header class="settings-section-intro"><span class="settings-step">01 / YOUR KNOWLEDGE</span><svg class="icon feature-icon" aria-hidden="true"><use href="#icon-book"/></svg><h2 id="knowledge-settings-title">A space for<br>every perspective.</h2><p class="card-description">The same app. Separate knowledge spaces. Yours always stays yours.</p></header><div class="settings-section-body">
+            <div class="settings-group" role="group" aria-labelledby="knowledge-switch-title">
+              <header class="settings-group-heading"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><h3 id="knowledge-switch-title">Switch knowledge base</h3></header>
+              <div class="settings-group-body">
+                <label class="workflow-field" for="knowledge-select">Saved knowledge bases<select id="knowledge-select"></select></label>
+                <button id="knowledge-load" class="button-subtle settings-primary-action" disabled>Load selected knowledge base</button>
+                <p class="hint">Switching does not merge or delete anything. Pages, graph, sources, jobs and chat history belong to the selected base. The last selection is remembered.</p>
+              </div>
+            </div>
+            <div class="settings-group settings-transfer" role="group" aria-labelledby="knowledge-transfer-title">
+              <header class="settings-group-heading"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg><h3 id="knowledge-transfer-title">Import &amp; export</h3><span class="settings-group-tag">.kg.zip</span></header>
+              <div class="settings-group-body">
+                <label class="workflow-field" for="knowledge-file">Import a full knowledge bundle<input id="knowledge-file" type="file" accept=".zip,application/zip"></label>
+                <label class="workflow-field" for="knowledge-name">Imported name (optional)<input id="knowledge-name" type="text" maxlength="80" placeholder="Use the name in the bundle"></label>
+                <label class="consent settings-transfer-consent"><input id="knowledge-approved" type="checkbox"><span>I am allowed to transfer this knowledge and its original sources. I will keep the bundle in approved storage.</span></label>
+                <div class="proposal-actions"><button id="knowledge-import" class="button-subtle settings-primary-action" disabled>Import as separate knowledge base</button><button id="knowledge-export" class="button-subtle" disabled>Export active knowledge base</button><a id="knowledge-download" class="button-subtle" hidden download>Save knowledge bundle</a></div>
+                <details class="settings-bundle-details"><summary>Bundle contents &amp; limits</summary><p class="hint">Portable .kg.zip bundles contain Markdown, relationships, original documents, evidence and graph data. Up to 100 MiB compressed / 512 MiB expanded / 5,000 files. App code, credentials, chats and local job history are never exported. No AI call is needed.</p></details>
+              </div>
+            </div>
+            <p id="knowledge-status" class="hint workflow-status" role="status">Loading knowledge-base controls...</p>
+          </div></section>
+          <section class="settings-section settings-health" aria-labelledby="health-settings-title"><header class="settings-section-intro"><span class="settings-step">02 / KEEP IT TRUSTWORTHY</span><svg class="icon feature-icon" aria-hidden="true"><use href="#icon-health"/></svg><h2 id="health-settings-title">Clear evidence.<br>Confident connections.</h2><p class="card-description">Review reminders and evidence-grounded health reports.</p></header><div class="settings-section-body">
+            <div class="settings-group settings-review" role="group" aria-labelledby="settings-review-title">
+              <header class="settings-group-heading"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><h3 id="settings-review-title">Review queue</h3></header>
+              <div class="settings-group-body"><div class="review-summary"><strong id="settings-review">&mdash;</strong><span>pages awaiting review</span></div><p class="hint">This count is review metadata, not a health-scan result.</p><a href="/pages" data-view="pages" class="text-link">Browse pages and review states &nearr;</a></div>
+            </div>
+            <div class="settings-group settings-check" role="group" aria-labelledby="settings-check-title">
+              <header class="settings-group-heading"><svg class="icon" aria-hidden="true"><use href="#icon-health"/></svg><h3 id="settings-check-title">Knowledge health</h3><span class="settings-group-tag">Read-only</span></header>
+              <div class="settings-group-body"><div class="setting-row"><div><strong>Conflicts &amp; outdated knowledge</strong><p>Run local validation and a read-only Copilot review.</p></div></div><button data-view="health" class="button-subtle settings-primary-action">Open health check &nearr;</button></div>
+            </div>
+          </div></section>
+          <section class="settings-section" aria-labelledby="companion-settings-title">
+            <header class="settings-section-intro"><span class="settings-step">03 / MAKE IT YOURS</span><svg class="icon feature-icon" aria-hidden="true"><use href="#icon-spark"/></svg><h2 id="companion-settings-title">Make it<br>your own.</h2><p class="card-description">Your appearance. Your space buddy. Your choice.</p></header>
+            <div class="settings-section-body">
+              <div class="settings-group settings-appearance" role="group" aria-labelledby="settings-appearance-title">
+                <header class="settings-group-heading"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><h3 id="settings-appearance-title">Appearance</h3></header>
+                <div class="settings-group-body"><div class="setting-row"><div><strong id="spaceship-mode-label">Spaceship mode</strong><p id="spaceship-mode-description">Show workspace controls as a spacecraft. Off by default for the standard layout. Saved in this browser for Personal and Team workspaces.</p></div><label class="audie-switch"><input id="spaceship-mode" type="checkbox" role="switch" data-spaceship-toggle aria-labelledby="spaceship-mode-label" aria-describedby="spaceship-mode-description"><span aria-hidden="true"></span></label></div></div>
+              </div>
+              <div class="settings-group" role="group" aria-labelledby="settings-companion-title">
+                <header class="settings-group-heading"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg><h3 id="settings-companion-title">Workspace companion</h3></header>
+                <div class="settings-group-body">
+                  <div class="setting-row"><div><strong id="show-audie-label">Show <span data-pet-name>Audie</span></strong><p id="show-audie-description">Keep her in every workspace tab. Saved in this browser.</p></div><label class="audie-switch"><input id="show-audie" type="checkbox" role="switch" aria-labelledby="show-audie-label" aria-describedby="show-audie-description" checked><span aria-hidden="true"></span></label></div>
+                  <form id="pet-name-form" class="pet-name-form">
+                    <label class="workflow-field" for="pet-name">Pet name<input id="pet-name" type="text" maxlength="80" value="Audie" placeholder="Audie" autocomplete="off" spellcheck="false" aria-describedby="pet-name-hint"></label>
+                    <p id="pet-name-hint" class="hint">Up to 40 characters. Leave blank to restore Audie. Saved in this browser for Personal and Team workspaces.</p>
+                    <button type="submit" class="button-subtle settings-primary-action">Save name</button>
+                    <p id="pet-name-status" class="hint" role="status" hidden></p>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <footer class="settings-colophon"><section><span class="settings-step">LOCAL BY DESIGN</span><h2>Workspace scope</h2><p class="card-description">One user on this PC. Public/non-sensitive sources only. Model inference uses the approved Copilot service; local hosting is not offline processing.</p><span class="badge">LOCAL WORKSPACE</span></section><section><span class="settings-step">INDEPENDENT PORTFOLIO EDITION</span><h2>About this space</h2><p class="card-description">An independent knowledge application by Piyush Pant. The hosted showcase uses fictional workspaces; the downloadable app runs on your own data.</p><button class="text-button" data-view="about">How Constellation works &nearr;</button><p class="made-by"><a href="https://piyushwithpant.github.io/" target="_blank" rel="noopener noreferrer">Piyush Pant</a> &middot; <a href="mailto:piyushpant15@gmail.com">piyushpant15@gmail.com</a></p></section></footer>
+      </section>
+      <section id="usage-view" class="workspace-page usage-page" aria-labelledby="usage-title" hidden>
+            <button id="usage-back" type="button" class="text-button">&larr; Settings</button>
+            <div class="page-heading"><div><h1 id="usage-title" tabindex="-1">Usage &amp; credits</h1><p id="usage-scope">Your Constellation activity and account allowance.</p></div><label class="usage-period-label" for="usage-period">Activity period<select id="usage-period"><option value="month">This month (UTC)</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="all">All time</option></select></label></div>
+            <p id="usage-error" class="message-error" role="alert" hidden></p>
+            <section class="usage-balance" aria-labelledby="usage-balance-title">
+              <div class="usage-balance-main"><span class="eyebrow">GITHUB COPILOT</span><h2 id="usage-balance-title">Account allowance</h2><div class="usage-balance-number"><strong id="usage-balance-value">&mdash;</strong><span id="usage-balance-label">Connect to read your allowance</span></div><div id="usage-balance-meter" class="usage-balance-meter" role="progressbar" aria-label="Account allowance remaining" aria-valuemin="0" aria-valuemax="100" hidden><span></span></div><p class="usage-meter-key">Filled = remaining</p><p id="usage-quota-detail"></p></div>
+              <div class="usage-balance-aside"><p>Includes VS Code and other Copilot activity, not just Constellation.</p><p id="usage-quota-updated" class="hint"></p><p id="usage-quota-reset" class="hint"></p><button id="usage-refresh" type="button" class="button-subtle">Refresh allowance &nearr;</button> <button id="usage-connect" type="button" class="text-button" hidden>Log in to GitHub &nearr;</button><p id="usage-refresh-status" class="hint" role="status"></p></div>
+            </section>
+            <p id="usage-coverage" class="usage-notice" hidden></p>
+            <p id="usage-empty-state" class="usage-empty" hidden>No AI activity recorded for this period.</p>
+            <div id="usage-activity" hidden>
+            <header class="usage-section-heading"><div><h2>Your AI activity</h2></div><p id="usage-tracking"></p></header>
+            <div class="usage-metrics">
+              <article><span>AI runs</span><strong id="usage-runs">&mdash;</strong><small id="usage-outcomes">Chat, companion &amp; workflows</small></article>
+              <article id="usage-credit-metric" hidden><span>Reported AI credits</span><strong id="usage-credits">&mdash;</strong><small>Reported amounts only; the total may be incomplete.</small></article>
+              <article id="usage-call-metric" hidden><span>Reported model calls</span><strong id="usage-calls">&mdash;</strong></article>
+              <article id="usage-token-metric" hidden><span id="usage-token-label">Reported input / output tokens</span><strong id="usage-tokens" class="usage-token-value">&mdash;</strong><small id="usage-cache"></small></article>
+            </div>
+            <div class="usage-insights">
+              <section class="usage-card" aria-labelledby="usage-daily-title"><h2 id="usage-daily-title">Daily AI runs</h2><p class="hint">Up to 31 active days, UTC.</p><div id="usage-daily" class="usage-daily"></div></section>
+              <section class="usage-card" aria-labelledby="usage-breakdown-title"><h2 id="usage-breakdown-title">By activity</h2><div id="usage-breakdown" class="usage-breakdown"></div></section>
+            </div>
+            <section class="usage-card" aria-labelledby="usage-models-title"><h2 id="usage-models-title">Reported models</h2><div id="usage-models"></div></section>
+            <section class="usage-card" aria-labelledby="usage-recent-title"><h2 id="usage-recent-title">Recent activity</h2><div id="usage-recent"></div></section>
+            <p class="usage-footnote">Credit costs come from GitHub usage reports, not estimates. Document costs also appear on ingestion and update reports.</p>
+            </div>
+      </section>
+    </div>
+    </div>
+    <div id="panel-layer" class="panel-layer" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+      <div class="workspace-panel">
+        <header class="panel-header"><span class="eyebrow">CONSTELLATION / WORKSPACE</span><button id="close-panel" class="icon-button" aria-label="Close panel"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></header>
+        <section id="about-view" hidden>
+          <div class="panel-intro"><span class="eyebrow">ABOUT CONSTELLATION</span><h1 id="about-title" tabindex="-1">Your knowledge.<br>One universe.</h1></div>
+          <div class="about-hero"><svg class="rings" aria-label="Audi four rings" role="img"><use href="#audi-rings"/></svg><p>Every detail is a spark. Together, they become a constellation.</p></div>
+          <p class="about-description">Constellation turns documents into a living network of ideas, people, and projects. Copilot reads the evidence, writes linked Markdown pages, and helps you see how the pieces fit together.</p>
+          <div class="about-grid"><article><span>01 / GROUNDED</span><h2>Evidence, not guesswork.</h2><p>Claims link back to exact locations in original sources. Uncertainty stays visible.</p></article><article><span>02 / CONNECTED</span><h2>The bigger picture.</h2><p>An interactive graph reveals the relationships between what you know.</p></article><article><span>03 / HUMAN</span><h2>You stay in control.</h2><p>AI writes drafts. People review them. Your Markdown remains the source of truth.</p></article></div>
+          <section class="about-formats" aria-labelledby="how-it-works-title">
+            <span class="eyebrow">FROM DOCUMENT TO CONNECTED KNOWLEDGE</span>
+            <h2 id="how-it-works-title">How it works.</h2>
+            <ol><li><strong>Preserve &amp; extract.</strong> Archive the original and extract text with page, line, slide or cell locators. Report unreadable content.</li><li><strong>Ground &amp; connect.</strong> Copilot reads permitted evidence, reuses existing topics and writes cited Markdown drafts with typed relationships.</li><li><strong>Validate &amp; explore.</strong> Check page structure and rebuild the graph/search indexes. Follow connections back to their sources.</li><li><strong>Ask &amp; improve.</strong> Chat selects and reads evidence without writing. Updates propose changes; you review differences and explicitly merge. Human approval stays separate.</li></ol>
+            <p><strong>Built with:</strong> Python, Microsoft Copilot SDK, pypdf, HTML/CSS and JavaScript with SVG/Canvas. Markdown, JSON and local files hold knowledge/evidence; Team Hub also uses SQLite. No vector database is required.</p>
+            <p><strong>Local app versus hosted demo:</strong> the download uses your own Copilot account for real processing. The hosted showcase uses static data and recorded examples, with no live AI, uploads or sign-in.</p>
+            <p><a href="/guide.html#how-it-works" target="_blank" rel="noopener noreferrer">Read the general guide &nearr;</a></p>
+          </section>
+          <section class="about-formats" aria-labelledby="formats-title">
+            <span class="eyebrow">SUPPORTED SOURCES / INGEST &amp; UPDATE</span>
+            <h2 id="formats-title">More than plain text.</h2>
+            <p>The same formats work for new documents and new source versions, in Personal and authorized Team workspaces. Upload one file at a time, up to 25 MiB. Team AI requires the owner's explicit approval.</p>
+            <dl class="format-support-list">
+              <div><dt>PDF <span>.pdf</span></dt><dd>Selectable text with physical page and extracted-line citations. Reading order and tables may differ; scans, diagrams, annotations and attachments are not interpreted.</dd></div>
+              <div><dt>Word <span>.docx</span></dt><dd>Paragraphs and tables with paragraph/table locators, not rendered page numbers. Images, comments, footnotes and endnotes are not extracted.</dd></div>
+              <div><dt>Excel <span>.xlsx .xlsm</span></dt><dd>Sheet/cell citations and full cell-data evidence, including hidden cells. Stored text and cached values only; formulas and macros never run. Formatting and charts are not interpreted.</dd></div>
+              <div><dt>Tables <span>.csv .tsv</span></dt><dd>Full row-data evidence and row/column citations. Leading-zero IDs remain text; encoding and delimiter uncertainty are reported.</dd></div>
+              <div><dt>PowerPoint <span>.pptx</span></dt><dd>Slide text and available speaker notes, cited by slide. Shapes, diagrams, charts and embedded objects are not interpreted.</dd></div>
+              <div><dt>Saved web pages <span>.html .htm</span></dt><dd>Static text, decoded entities and table-cell separators. Scripts never run; links, images and remote content are not fetched. Live dashboards need a data export.</dd></div>
+              <div><dt>Text &amp; data <span>.txt .md .markdown .json .xml .yaml .yml .log .ini</span></dt><dd>Text with line citations. Structured files are read as text, not executed or treated as instructions.</dd></div>
+              <div><dt>Transcripts <span>.vtt .srt</span></dt><dd>Supplied text with timestamps and available speakers. On-screen content is not covered.</dd></div>
+              <div><dt>SVG labels <span>.svg</span></dt><dd>Text labels only. Shapes, arrows and diagram relationships are not interpreted.</dd></div>
+            </dl>
+            <p class="format-limit-note">Supported does not mean complete: check each job's extraction warnings. No OCR, raw audio/video transcription, raster-image interpretation, password unlocking or legacy .doc/.xls/.ppt extraction. Supply a supported export or transcript. Originals remain unchanged; AI-authored pages and merged updates stay drafts until human review.</p>
+          </section>
+          <div class="about-note"><span class="status-dot"></span><p>A local, single-user workspace. AI inference uses your approved Copilot service &mdash; it is not offline. Only Public, non-sensitive sources are permitted.</p></div>
+          <section class="about-formats" aria-labelledby="creator-title"><span class="eyebrow">ORIGINAL CREATOR</span><h2 id="creator-title">Piyush Pant</h2><p><a href="https://piyushwithpant.github.io/" target="_blank" rel="noopener noreferrer">piyushwithpant.github.io</a> &middot; <a href="mailto:piyushpant15@gmail.com">piyushpant15@gmail.com</a></p></section>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="delete-chat-dialog" class="delete-chat-dialog" aria-labelledby="delete-chat-title"><form method="dialog"><span class="eyebrow">LOCAL CHAT HISTORY</span><h2 id="delete-chat-title">Delete this conversation?</h2><p>This removes the saved chat from this app, not wiki pages or evidence. SDK state and existing filesystem backups may still retain copies.</p><div><button value="cancel" class="button-subtle">Keep chat</button><button id="confirm-delete-chat" type="button" class="button-light">Delete chat</button></div></form></dialog>
+  <dialog id="rename-chat-dialog" class="delete-chat-dialog rename-chat-dialog" aria-labelledby="rename-chat-title"><form id="rename-chat-form"><h2 id="rename-chat-title">Rename chat</h2><label for="rename-chat-input">Chat name</label><input id="rename-chat-input" name="title" type="text" maxlength="80" required autocomplete="off"><p id="rename-chat-error" role="alert" hidden></p><div><button id="cancel-rename-chat" type="button" class="button-subtle">Cancel</button><button id="confirm-rename-chat" type="submit" class="button-light">Save name</button></div></form></dialog>
+</body>
+</html>

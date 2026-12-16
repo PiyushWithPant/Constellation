@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "run.schema.json",
+  "title": "One line of registry/runs.jsonl",
+  "description": "Never store secrets or personal data beyond page paths/IDs.",
+  "type": "object",
+  "required": ["op_id", "timestamp", "actor", "operation", "source_hashes", "affected_paths", "result"],
+  "properties": {
+    "op_id": {"type": "string", "pattern": "^run-"},
+    "timestamp": {"type": "string"},
+    "actor": {"type": "string"},
+    "operation": {"type": "string", "enum": ["setup", "ingest", "register", "extract", "query", "update", "lint", "build", "review"]},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "source_hashes": {"type": "object", "additionalProperties": {"type": "string"}},
+    "affected_paths": {"type": "array", "items": {"type": "string"}},
+    "result": {"type": "string", "enum": ["ok", "partial", "failed", "skipped"]},
+    "summary": {"type": "string"}
+  }
+}

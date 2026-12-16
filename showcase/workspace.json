@@ -1,0 +1,47 @@
+{
+  "name": "Northstar Engineering",
+  "description": "A fictional product team connecting research, delivery and engineering evidence.",
+  "sources": [
+    {"id": "src-team", "title": "Northstar delivery brief", "text": "# Northstar delivery brief\n\nThis is fictional showcase material, not employer or candidate information.\n\n## Atlas\nAtlas is a source-grounded engineering knowledge workspace. It uses a document extraction pipeline, an evidence catalog and human-reviewed Markdown pages. Local storage keeps original documents unchanged.\n\n## Beacon\nBeacon is a fictional telemetry quality project. It uses a Signal Gateway to normalize measurements. A schema validator checks units before records reach the quality dashboard.\n\n## Decisions\nThe team keeps originals immutable and treats AI-authored knowledge as draft until human review. Catalog selection and bounded reads retrieve evidence rather than a vector database.\n\n## Responsibilities\nAlex Morgan leads delivery. Maya Chen owns evaluation and evidence quality. Daniel Weber develops the Signal Gateway. Sofia Rossi designs the library and review experience.\n"}
+  ],
+  "pages": [
+    {"id": "projects/atlas", "type": "Project", "title": "Atlas Knowledge Workspace", "description": "Source-grounded knowledge that connects documents, engineering decisions and review.", "body": "## Summary\nAtlas brings extracted documents, cited wiki pages and a navigable graph into one workspace.\n\n## Engineering approach\nThe extraction pipeline preserves source locators. The evidence catalog helps select relevant pages, and human review separates draft interpretation from approved knowledge.\n\n## Scope\nThis is a fictional team project used to demonstrate Constellation, not a claim about a real employer or candidate.", "source": "src-team", "locator": "Atlas"},
+    {"id": "projects/beacon", "type": "Project", "title": "Beacon Telemetry Quality", "description": "A fictional measurement-quality workflow with explicit units and validation.", "body": "## Summary\nBeacon checks the quality of measurements before they reach a quality dashboard.\n\n## Data flow\nSignal Gateway normalizes measurements, then Schema Validation checks units and record structure.\n\n## Open questions\nWhich checks should block a record versus raise a review warning?", "source": "src-team", "locator": "Beacon"},
+    {"id": "components/extraction", "type": "Component", "title": "Document Extraction Pipeline", "description": "Converts supported files into text and tables while preserving source locations.", "body": "## Responsibilities\nExtract text and cells mechanically, preserve locations and report coverage gaps. Extraction does not itself infer engineering meaning.\n\n## Limits\nUnsupported or unreadable content must remain visible as a limitation.", "source": "src-team", "locator": "Atlas"},
+    {"id": "components/catalog", "type": "Component", "title": "Evidence Catalog", "description": "A bounded metadata catalog used to select source-grounded context.", "body": "## Retrieval\nThe catalog exposes page titles, descriptions, types and aliases. The agent selects candidates and reads their actual contents before answering.\n\n## Trade-off\nFull catalogs eventually need filtering as the knowledge base grows.", "source": "src-team", "locator": "Decisions"},
+    {"id": "components/gateway", "type": "Component", "title": "Signal Gateway", "description": "Normalizes fictional telemetry before schema validation.", "body": "## Summary\nThe gateway converts measurements to a consistent representation before they reach the quality dashboard.\n\n## Ownership\nDaniel Weber develops this fictional component.", "source": "src-team", "locator": "Beacon / Responsibilities"},
+    {"id": "concepts/validation", "type": "Concept", "title": "Schema Validation", "description": "Checks record structure and units before downstream interpretation.", "body": "## Checks\nValidate required fields, record structure and units. Passing structural validation does not establish factual correctness.", "source": "src-team", "locator": "Beacon"},
+    {"id": "concepts/review", "type": "Concept", "title": "Human Review", "description": "Keeps AI-authored drafts separate from human-reviewed knowledge.", "body": "## Review boundary\nAI-authored pages start as drafts. A human checks the page and its cited evidence before approval.\n\n## Evidence quality\nMaya Chen owns evaluation and evidence quality in this fictional team.", "source": "src-team", "locator": "Decisions / Responsibilities"},
+    {"id": "decisions/immutable-sources", "type": "Decision", "title": "Preserve Original Evidence", "description": "Original documents are immutable; derived artifacts remain traceable.", "body": "## Decision\nKeep original documents unchanged and retain source locators in extracted evidence.\n\n## Rationale\nA reader must be able to check a generated claim against its source rather than trust the graph alone.", "source": "src-team", "locator": "Atlas / Decisions"},
+    {"id": "people/alex-morgan", "type": "Person", "title": "Alex Morgan", "description": "Delivery lead for the fictional Northstar team.", "body": "## Profile\nLeads delivery planning for Northstar Engineering.\n\n## Relationships\nCoordinates the Atlas and Beacon example projects. This profile is fictional.", "source": "src-team", "locator": "Responsibilities"},
+    {"id": "people/maya-chen", "type": "Person", "title": "Maya Chen", "description": "Evaluation engineer focused on evidence quality.", "body": "## Profile\nOwns evaluation and evidence quality in this fictional workspace.\n\n## Focus\nMakes review boundaries and missing evidence explicit.", "source": "src-team", "locator": "Responsibilities"},
+    {"id": "people/daniel-weber", "type": "Person", "title": "Daniel Weber", "description": "Engineer developing the fictional Signal Gateway.", "body": "## Profile\nDevelops the Signal Gateway and its measurement-normalization workflow. This profile is fictional.", "source": "src-team", "locator": "Responsibilities"},
+    {"id": "people/sofia-rossi", "type": "Person", "title": "Sofia Rossi", "description": "Product designer for the library and review experience.", "body": "## Profile\nDesigns the knowledge library and review experience. This profile is fictional.", "source": "src-team", "locator": "Responsibilities"}
+  ],
+  "relations": [
+    {"source": "projects/atlas", "target": "components/extraction", "kind": "uses"},
+    {"source": "projects/atlas", "target": "components/catalog", "kind": "uses"},
+    {"source": "projects/atlas", "target": "concepts/review", "kind": "depends_on"},
+    {"source": "projects/atlas", "target": "decisions/immutable-sources", "kind": "implements"},
+    {"source": "components/catalog", "target": "components/extraction", "kind": "depends_on"},
+    {"source": "projects/beacon", "target": "components/gateway", "kind": "uses"},
+    {"source": "components/gateway", "target": "concepts/validation", "kind": "depends_on"},
+    {"source": "people/alex-morgan", "target": "projects/atlas", "kind": "works_on"},
+    {"source": "people/alex-morgan", "target": "projects/beacon", "kind": "works_on"},
+    {"source": "people/maya-chen", "target": "concepts/review", "kind": "works_on"},
+    {"source": "people/daniel-weber", "target": "components/gateway", "kind": "works_on"},
+    {"source": "people/sofia-rossi", "target": "projects/atlas", "kind": "works_on"}
+  ],
+  "members": [
+    {"id": "alex", "name": "Alex Morgan", "username": "showcase-visitor", "account_host": "github.com", "role": "Delivery lead", "is_owner": true, "capabilities": ["ask", "ingest", "update", "health", "tasks", "review"]},
+    {"id": "maya", "name": "Maya Chen", "username": "maya-chen", "account_host": "github.com", "role": "Evaluation engineer", "is_owner": false, "capabilities": ["ask", "health", "tasks", "review"]},
+    {"id": "daniel", "name": "Daniel Weber", "username": "daniel-weber", "account_host": "github.com", "role": "Platform engineer", "is_owner": false, "capabilities": ["ask", "ingest", "tasks"]},
+    {"id": "sofia", "name": "Sofia Rossi", "username": "sofia-rossi", "account_host": "github.com", "role": "Product designer", "is_owner": false, "capabilities": ["ask", "tasks"]}
+  ],
+  "tasks": [
+    {"id": "scope", "title": "Agree the source coverage checklist", "description": "Define which extraction gaps must remain visible to reviewers.", "status": "done", "project": "wiki/projects/atlas.md", "assignee": "maya", "due": "", "revision": 1},
+    {"id": "units", "title": "Review signal unit normalization", "description": "Walk through gateway outputs and identify ambiguous measurements.", "status": "doing", "project": "wiki/projects/beacon.md", "assignee": "daniel", "due": "", "revision": 1},
+    {"id": "review", "title": "Test the evidence review journey", "description": "Follow a page claim to its source and capture usability feedback.", "status": "doing", "project": "wiki/projects/atlas.md", "assignee": "sofia", "due": "", "revision": 1},
+    {"id": "retrieval", "title": "Compare catalog selection on new topics", "description": "Record relevant pages and cases with insufficient evidence.", "status": "todo", "project": "wiki/projects/atlas.md", "assignee": "maya", "due": "", "revision": 1}
+  ]
+}

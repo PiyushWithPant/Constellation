@@ -1,0 +1,17 @@
+.venv/
+**/__pycache__/
+**/.local/
+app/build/
+app/wiki/
+app/raw/
+app/evidence/
+app/registry/
+app/config/wiki.yaml
+app/config/relations.yaml
+app/config/terminology.yaml
+.env
+.env.*
+*.pem
+*.key
+dist/
+site/

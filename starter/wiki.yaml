@@ -1,0 +1,31 @@
+# Fresh workspace with the authorized Public-only Copilot configuration.
+project:
+  name: Constellation
+  default_language: en
+  accepted_languages: [en, de]
+format:
+  name: OKF
+  version: "0.2"
+  specification_revision: null
+safety:
+  network_access: false
+  external_processing: false
+  execute_source_content: false
+review:
+  generated_status: draft
+  require_review_before_stable: true
+  require_approval_for_deletion: true
+access:
+  permission_scope: local-single-user
+  classification: Public
+people:
+  enabled: true
+  allowed_fields: [name_as_written, roles, organizations, period, reports_to, interests, projects]
+tooling:
+  python_packages: [microsoft-copilot-sdk, pypdf]
+# Only the recipient may enable this narrow exception for approved Copilot use.
+# Public is the maximum permitted scope, not a classification of future uploads.
+copilot:
+  github_host: github.com
+  enabled: true
+  service_approved: true
