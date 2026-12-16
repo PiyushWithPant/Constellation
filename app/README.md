@@ -5,6 +5,8 @@
 <p>&#10022; Your documents &nbsp; &mdash; &nbsp; Your graph &nbsp; &mdash; &nbsp; Your Copilot &#10022;</p>
 </div>
 
+[🌐 Open the online preview](https://piyushwithpant.github.io/Constellation/)
+
 ## Up and running
 
 Original application author: **[Piyush Pant](https://piyushwithpant.github.io/)**.

@@ -57,3 +57,10 @@ workflow builds and publishes only `site/`; the repository holds the source.
 See the deployment instructions in the [project README](../README.md).
 Do not add raw resumes, private contacts, internal documents or credentials.
 The build never reads the parent wiki or imports private files.
+
+The public build includes search metadata and a sitemap at
+`https://piyushwithpant.github.io/Constellation/sitemap.xml`.
+After deployment, submit it in Google Search Console for the preview URL.
+Keep the Google verification HTML file in this folder so future builds retain
+ownership verification.
+Search engines use `robots.txt` at the domain root, not in this project folder.

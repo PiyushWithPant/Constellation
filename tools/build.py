@@ -16,6 +16,10 @@ VERSION = "1.0.1"
 DOWNLOAD = f"Constellation-local-{VERSION}.zip"
 PREFIX = "Constellation/"
 SITE_BASE = "/Constellation"
+SITE_URL = "https://piyushwithpant.github.io" + SITE_BASE + "/"
+SITE_TITLE = "Constellation | Piyush Pant's Knowledge Graph Project"
+SITE_DESCRIPTION = ("Explore Piyush Pant's interactive knowledge graph and a preview of Constellation, "
+                    "his knowledge workspace project at Audi.")
 AUTHORSHIP = {"application": "Constellation", "original_author": {
     "name": "Piyush Pant", "email": "piyushpant15@gmail.com", "website": "https://piyushwithpant.github.io/"}}
 APP_FILES = (
@@ -189,12 +193,14 @@ def graph_html(root: Path, data: dict) -> bytes:
 def site_files(root: Path, release: bytes) -> dict[str, bytes]:
     personal, team = dataset(root, "portfolio"), dataset(root, "workspace")
     files = {"AUTHORS.json": read(root, "app/AUTHORS.json"), "LICENSE": read(root, "app/LICENSE"),
-             ".nojekyll": b""}
+             ".nojekyll": b"",
+             "googlec58b502eff80df3a.html": read(root, "showcase/googlec58b502eff80df3a.html")}
     for name in ASSETS:
         content = read(root, "app/tools/web/" + name)
         if name == "scripts/app.js":
             content = content.replace(b"Private chats saved on the team host", b"Example chats: tab memory only")
             text = content.decode()
+            text = text.replace('document.title = "Constellation";', f'document.title = {json.dumps(SITE_TITLE)};')
             text = re.sub(r"(?<![\w.])location\.pathname", "window.ConstellationPaths.logical(location.pathname)", text)
             text = text.replace('$("team-frame").contentWindow.location.pathname',
                                 'window.ConstellationPaths.logical($("team-frame").contentWindow.location.pathname)')
@@ -217,6 +223,35 @@ def site_files(root: Path, release: bytes) -> dict[str, bytes]:
     html_pages = {}
     for source, target in (("index.html", "index.html"), ("teamhub.html", "team-hub/index.html")):
         html = read(root, "app/tools/web/pages/" + source).decode()
+        if source == "index.html":
+            description = '<meta name="description" content="Knowledge, beautifully connected. A single detail is a spark; connected, they become a constellation.">'
+            hero = '<p class="hero-description">A single detail is a spark; connected, they become a constellation.</p>'
+            credit = 'Made by <strong>Piyush Pant</strong></span>'
+            for expected in (description, hero, credit, "<title>Constellation</title>"):
+                if html.count(expected) != 1:
+                    raise ValueError("Preview SEO source markup has changed; update the site builder.")
+            structured_data = {"@context": "https://schema.org", "@type": "WebSite",
+                               "name": "Constellation", "url": SITE_URL,
+                               "description": SITE_DESCRIPTION,
+                               "creator": {"@type": "Person", "name": "Piyush Pant",
+                                           "url": AUTHORSHIP["original_author"]["website"]}}
+            metadata = (f'<meta name="description" content="{SITE_DESCRIPTION}">\n'
+                        f'<link rel="canonical" href="{SITE_URL}">\n'
+                        f'<meta property="og:type" content="website">\n'
+                        f'<meta property="og:site_name" content="Constellation">\n'
+                        f'<meta property="og:title" content="{SITE_TITLE}">\n'
+                        f'<meta property="og:description" content="{SITE_DESCRIPTION}">\n'
+                        f'<meta property="og:url" content="{SITE_URL}">\n'
+                        '<meta name="twitter:card" content="summary">\n'
+                        f'<script type="application/ld+json">{json.dumps(structured_data)}</script>')
+            html = html.replace(description, metadata)
+            html = html.replace("<title>Constellation</title>", f"<title>{SITE_TITLE}</title>")
+            html = html.replace(hero, '<p class="hero-description">Explore Piyush Pant\'s interactive knowledge graph and AI workspace.</p>')
+            html = html.replace(credit, 'Made by <strong>Piyush Pant</strong>'
+                '<small class="showcase-credit-note">This is only a preview of the project I built at Audi.'
+                ' <a href="/downloads/' + DOWNLOAD + '" class="showcase-download-link">Download app</a></small></span>')
+        else:
+            html = html.replace("</head>", '<meta name="robots" content="noindex, follow"></head>')
         html = html.replace("</head>", injection + "</head>")
         html = html.replace('src="./', 'src="/').replace('href="./', 'href="/')
         html = html.replace("http://127.0.0.1:8765/dashboard", "/dashboard")
@@ -229,23 +264,25 @@ def site_files(root: Path, release: bytes) -> dict[str, bytes]:
     files["guide.html"] = guide.replace('<p class="tag">', '<p class="note">This guide is for the real local application. This hosted site is a static showcase: no sign-in, uploads or AI. <a href="' + SITE_BASE + '/downloads/' + DOWNLOAD + '">Download the local application</a> to follow the steps.</p><p class="tag">', 1).encode()
     files["showcase-paths.js"] = read(root, "showcase/paths.js")
     files["showcase.js"] = (read(root, "showcase/showcase.js")
-        .replace(b"__LOCAL_DOWNLOAD__", DOWNLOAD.encode())
         .replace(b'nativeFetch("/" + name)', b'nativeFetch(window.ConstellationPaths.url("/" + name))'))
     files["showcase.css"] = read(root, "showcase/showcase.css")
     files["portfolio.json"], files["workspace.json"] = json_bytes(personal), json_bytes(team)
     preview_note = b'Made by <strong>Piyush Pant</strong></span>'
-    with_preview_note = b'Made by <strong>Piyush Pant</strong><small>Preview of the project I built at Audi.</small></span>'
+    with_preview_note = b'Made by <strong>Piyush Pant</strong><small>This is only a preview of the project I built at Audi.</small></span>'
     graph = graph_html(root, personal)
     graph = graph.replace(b'href="../../${esc(n.path)}"', b'href="../${esc(n.path)}"')
     graph = graph.replace(b'esc("../../" + s.path)', b'esc("../" + s.path)')
     files["graphs/personal.html"] = (graph
         .replace(b"<body>", b'<body data-portfolio-preview="true">', 1)
+        .replace(b"</head>", b'<meta name="robots" content="noindex, follow"></head>', 1)
         .replace(preview_note, with_preview_note))
     team_graph = graph_html(root, team).replace(b'href="../../${esc(n.path)}"', b'href="../${esc(n.path)}"')
     team_graph = team_graph.replace(b'esc("../../" + s.path)', b'esc("../" + s.path)')
     team_graph = team_graph.replace(b'const teamLayout = /(?:^|\\/)api\\/teams\\/[a-f0-9]{32}\\/wiki\\//.test(location.pathname);',
                                     b'const teamLayout = true;')
-    files["graphs/team.html"] = team_graph.replace(preview_note, with_preview_note)
+    files["graphs/team.html"] = (team_graph
+        .replace(b"</head>", b'<meta name="robots" content="noindex, follow"></head>', 1)
+        .replace(preview_note, with_preview_note))
     for data in (personal, team):
         for source in data["sources"]:
             path = "raw/archive/" + source["id"] + "/brief.md"
@@ -273,6 +310,9 @@ def site_files(root: Path, release: bytes) -> dict[str, bytes]:
         routes.append(route + " /index.html 200")
         files[route.lstrip("/") + "/index.html"] = html_pages["index.html"].encode()
     files["_redirects"] = ("\n".join(routes) + "\n").encode()
+    files["sitemap.xml"] = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
+                            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                            f'<url><loc>{SITE_URL}</loc></url></urlset>\n').encode()
     files["_headers"] = b"""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

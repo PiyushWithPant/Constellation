@@ -1,4 +1,6 @@
-.showcase-download-link{color:inherit;text-decoration:none;white-space:nowrap}.showcase-download-link:hover{text-decoration:underline}
+.showcase-credit-note{display:flex!important;align-items:center;flex-wrap:wrap;gap:6px}
+.showcase-download-link{display:inline-flex;align-items:center;padding:1px 7px;border:1px solid var(--border);border-radius:5px;color:var(--muted);font-size:10px;line-height:1.5;letter-spacing:.3px;text-decoration:none;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.showcase-download-link:hover,.showcase-download-link:focus-visible{color:var(--text);border-color:var(--muted);background:#8882}
 .showcase-notice{position:fixed;z-index:1010;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-start;gap:12px;background:#17243cf5;color:#e6eeff;padding:15px 20px;max-width:min(620px,calc(100vw - 28px));width:max-content;border:1px solid #729bdd88;border-radius:12px;font:13px/1.6 system-ui,sans-serif;box-shadow:0 12px 50px #0008}
 .showcase-notice[hidden]{display:none}
 .showcase-notice button{flex:none;padding:0 4px;border:0;background:transparent;color:inherit;font:inherit;font-size:18px;line-height:1;cursor:pointer}

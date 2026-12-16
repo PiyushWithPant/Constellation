@@ -35,6 +35,7 @@ let activeWorkspaceView = "graph", catalogLoading = false;
 let activeChatId = "", activeChat = null, chatLoading = "", chatSelection = 0, sendingChat = false;
 let audieOpen = false, teamAudieOpen = false, audieChatId = "", audieChat = null;
 let audieLoading = "", audieSelection = 0, sendingAudie = false, audieHistorySignature = "", audieHistoryReady = false;
+let deletingChatId = "";
 const audieDrafts = new Map();
 let historySignature = "", renderedChatId = "", pendingDeleteId = "";
 let pendingRenameId = "", renamingChat = false;
@@ -1061,7 +1062,7 @@ async function poll() {
     if (audieOpen && audieChatId) {
       const summary = state.chats?.find(chat => chat.id === audieChatId && chat.persona === "audie");
       if (summary && summary.revision !== audieChat?.revision) loadAudieChat();
-      else if (Array.isArray(state.chats) && !summary && !sendingAudie) {
+      else if (Array.isArray(state.chats) && !summary && !sendingAudie && audieChatId !== deletingChatId) {
         selectAudieChat("");
         audieError(new Error(`This ${petName} conversation is no longer available. Start a new one.`));
       }
@@ -1070,7 +1071,7 @@ async function poll() {
     if (copilotViews.includes(currentView) && activeChatId) {
       const summary = state.chats?.find(chat => chat.id === activeChatId);
       if (summary && summary.revision !== activeChat?.revision) loadActiveChat();
-      else if (Array.isArray(state.chats) && !summary && !sendingChat) {
+      else if (Array.isArray(state.chats) && !summary && !sendingChat && activeChatId !== deletingChatId) {
         resetChat({replace: true});
         error(new Error("This conversation is no longer available. It may have been deleted in another tab."));
       }
@@ -1885,6 +1886,7 @@ $("rename-chat-form").addEventListener("submit", async event => {
 
 $("confirm-delete-chat").addEventListener("click", async () => {
   const id = pendingDeleteId;
+  deletingChatId = id;
   $("confirm-delete-chat").disabled = true;
   try {
     await api("/api/chats/" + encodeURIComponent(id), {method: "DELETE"});
@@ -1902,7 +1904,7 @@ $("confirm-delete-chat").addEventListener("click", async () => {
     $("delete-chat-dialog").close();
     await poll(); updateButton();
   } catch (err) { error(err); }
-  finally { $("confirm-delete-chat").disabled = false; }
+  finally { deletingChatId = ""; $("confirm-delete-chat").disabled = false; }
 });
 
 async function loadActiveChat() {

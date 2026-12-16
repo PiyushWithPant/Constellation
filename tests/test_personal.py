@@ -7,6 +7,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import socket
 import stat
@@ -14,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -319,13 +321,50 @@ class ReleaseTests(unittest.TestCase):
             self.copy("app/" + name)
         for name in ("wiki.yaml", "relations.yaml", "terminology.yaml"):
             self.copy("starter/" + name)
-        for name in ("workspace.json", "portfolio.json", "showcase.js", "showcase.css", "paths.js"):
+        for name in ("workspace.json", "portfolio.json", "showcase.js", "showcase.css", "paths.js",
+                     "googlec58b502eff80df3a.html"):
             self.copy("showcase/" + name)
 
     def copy(self, name):
         target = self.root.joinpath(*name.split("/"))
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT.joinpath(*name.split("/")), target)
+
+    def test_preview_search_metadata_and_sitemap(self):
+        site = release.site_files(self.root, b"example archive")
+        self.assertEqual(site["googlec58b502eff80df3a.html"].strip(),
+                         b"google-site-verification: googlec58b502eff80df3a.html")
+        home = site["index.html"].decode()
+        url = "https://piyushwithpant.github.io/Constellation/"
+        self.assertIn("<title>Constellation | Piyush Pant's Knowledge Graph Project</title>", home)
+        self.assertIn('name="description" content="Explore Piyush Pant', home)
+        self.assertIn('property="og:url" content="' + url + '"', home)
+        self.assertIn("Piyush Pant's interactive knowledge graph and AI workspace.", home)
+        self.assertIn('href="/Constellation/downloads/' + release.DOWNLOAD + '"', home)
+        self.assertIn(('document.title = ' + json.dumps(release.SITE_TITLE) + ';').encode(), site["app.js"])
+        structured = re.search(r'<script type="application/ld\+json">(.*?)</script>', home)
+        self.assertIsNotNone(structured)
+        data = json.loads(structured.group(1))
+        self.assertEqual((data["@type"], data["url"], data["creator"]["name"]), ("WebSite", url, "Piyush Pant"))
+        sitemap = ET.fromstring(site["sitemap.xml"])
+        self.assertEqual([entry.text for entry in sitemap.findall(
+            "{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")], [url])
+        for path in ("index.html", "dashboard/index.html", "copilot/index.html", "teams/index.html"):
+            self.assertEqual(site[path].decode().count('<link rel="canonical" href="' + url + '">'), 1)
+        for path in ("team-hub/index.html", "graphs/personal.html", "graphs/team.html"):
+            self.assertIn(b'<meta name="robots" content="noindex, follow">', site[path])
+        self.assertNotIn(b'Piyush Pant\'s Knowledge Graph Project',
+                         release.local_files(self.root)["tools/web/pages/index.html"])
+
+    def test_preview_graph_credit_matches_landing_without_download(self):
+        site = release.site_files(self.root, b"example archive")
+        for path in ("graphs/personal.html", "graphs/team.html"):
+            footer = re.search(rb'<footer class="side-foot">(.*?)</footer>', site[path])
+            self.assertIsNotNone(footer)
+            self.assertIn(b'Made by <strong>Piyush Pant</strong>', footer.group(1))
+            self.assertIn(b'This is only a preview of the project I built at Audi.', footer.group(1))
+            self.assertNotIn(b'Download', footer.group(1))
+        self.assertIn(b'This is only a preview of the project I built at Audi.', site["index.html"])
 
     def test_used_app_state_and_current_policy_never_enter_either_build(self):
         canary = "PRIVATE_CANARY_NEVER_PUBLISH"

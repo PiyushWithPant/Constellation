@@ -243,10 +243,6 @@
     notice(localOnly);
     return response({error: localOnly}, 403);
   };
-  function link(label, href, css = "") {
-    const element = document.createElement("a"); element.textContent = label;
-    element.href = href; element.className = css; return element;
-  }
   function setupUsagePreview() {
     const balance = document.querySelector("#usage-view .usage-balance");
     const period = document.getElementById("usage-period");
@@ -364,9 +360,15 @@
   document.addEventListener("DOMContentLoaded", () => {
     setupUsagePreview();
     const errorToast = document.getElementById("error");
-    if (errorToast) new MutationObserver(() => {
-      if (!errorToast.hidden && errorToast.textContent === localOnly) errorToast.hidden = true;
-    }).observe(errorToast, {attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true});
+    if (errorToast) {
+      let errorTimer;
+      new MutationObserver(() => {
+        clearTimeout(errorTimer);
+        if (errorToast.hidden) return;
+        if (errorToast.textContent === localOnly) errorToast.hidden = true;
+        else errorTimer = setTimeout(() => { errorToast.hidden = true; }, 6000);
+      }).observe(errorToast, {attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true});
+    }
     const blocked = new Set(["connect", "login", "cancel-login", "connect-ai", "login-ai", "cancel-ai", "logout",
       "open-create", "open-join", "create-invite", "save-ai", "review-publish", "knowledge-import", "knowledge-export", "knowledge-load"]);
     for (const input of document.querySelectorAll('input[type="file"],input[type="password"]')) {
@@ -381,16 +383,6 @@
     document.addEventListener("drop", event => { event.preventDefault(); event.stopImmediatePropagation(); notice(localOnly); }, true);
     for (const input of document.querySelectorAll('input[type="password"]')) input.removeAttribute("name");
     if (window !== window.top) return;
-    const authorCredit = document.querySelector(".landing-signature .author-credit");
-    if (authorCredit) {
-      const note = document.createElement("small");
-      note.textContent = "This is only a preview of the project I built at Audi.";
-      authorCredit.append(note);
-    }
-    const footerTagline = document.querySelector(".landing-signature > span:last-child");
-    if (footerTagline) {
-      footerTagline.append("  /  ", link("Download local app", "/downloads/__LOCAL_DOWNLOAD__", "showcase-download-link"));
-    }
     ready.catch(error => notice(error.message));
   });
 })();
